@@ -68,7 +68,7 @@
           <span class="text-l">+Ajouter une plante</span>
         </button>
       </header>
-      <div class="border-2 bg-[#ffffff] hidden">
+      <div class="border-2 bg-[#ffffff]  m-10 rounded-3xl  hidden">
         <div class="flex flex-col px-7 pt-4">
           <h3 class="text-[#183B30] text-xl">INVENTAIRE</h3>
           <p>Ajouter une plante</p>
@@ -128,18 +128,18 @@
               />
             </div>
           </div>
-          <div>
-            <button class="text-[#637169]">Annuler</button>
-            <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
+          <div class="flex justify-between ">
+            <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2 ">
               Ajouter à l'inventaire
             </button>
+            <button class="text-[#637169]">Annuler</button>
           </div>
         </form>
       </div>
 
       <main>
         <section class="grid grid-cols-1 gap-4 md:grid-cols-3 p-2">
-          <article class="bg-[#ffffff] border-1 border-gray-300 rounded-lg p-4 flex items-center gap-5">
+          <article class="bg-[#ffffff] border border-gray-300 rounded-lg p-4 flex items-center gap-5">
             <div class="bg-[#E1EFE5]  rounded-xl p-2">
               <i class="fa-solid fa-leaf text-[#3E805B] text-lg"></i>
             </div>
@@ -148,7 +148,7 @@
               <p class="text-[#193D31] font-semibold">6</p>
             </div>
           </article>
-          <article class="bg-[#ffffff] border-1 border-gray-300 rounded-lg p-4 flex items-center gap-5">
+          <article class="bg-[#ffffff] border border-gray-300 rounded-lg p-4 flex items-center gap-5">
             <div class="bg-[#E1EDEF]  rounded-xl p-2">
               <i class="fa-solid fa-box text-[#437682] text-lg"></i>
             </div>
@@ -157,7 +157,7 @@
               <p class="text-[#193D31] font-semibold">55</p>
             </div>
           </article>
-          <article class="bg-[#ffffff] border-1 border-gray-300 rounded-lg p-4 flex items-center gap-5">
+          <article class="bg-[#ffffff] border border-gray-300 rounded-lg p-4 flex items-center gap-5">
             <div class="bg-[#F5ECD1]  rounded-xl p-2">
               <p class="text-[#997821] text-lg font-semibold">DH</p>
             </div>
@@ -166,6 +166,26 @@
               <p class="text-[#193D31] font-semibold">65872 DH</p>
             </div>
           </article>
+        </section>
+        <section>
+          <h2> Inventaire des plantes</h2>
+          <div>
+            <input type="text" placeholder="Rechercher une plante...">
+            <select name="" id="">
+              <option value="">Toutes</option>
+              <option value="">Intérieur</option>
+              <option value="">Aromatique</option>
+              <option value="">Arbre fruitier</option>
+              <option value="">Succulent</option>
+            </select>
+            <select name="" id="">
+              <option value="">Nom A-Z</option>
+              <option value="">Nom Z-A</option>
+              <option value="">Prix croissant</option>
+              <option value="">Stock croissant</option>
+              
+            </select>
+          </div>
         </section>
       </main>
     </div>
