@@ -68,36 +68,71 @@
           <span class="text-l">+Ajouter une plante</span>
         </button>
       </header>
-      <div>
-        <p>INVENTAIRE</p>
-        <h3>Ajouter une plante</h3>
-        <form action="">
-            <label for="">Nom commun</label>
-            <input type="text" placeholder="Ex.Basilic">
-            <label for="">Nom scientifique</label>
-            <input type="text" placeholder="Ex.Ocimum basilicum">
-            <label for="">Catégorie</label>
-            <select name="" id="">
+      <div class="border-2 bg-[#ffffff]">
+        <div class="flex flex-col px-7 pt-4">
+          <h3 class="text-[#183B30] text-xl">INVENTAIRE</h3>
+          <p>Ajouter une plante</p>
+        </div>
+
+        <form action="" class="p-7 flex flex-col gap-5 ">
+          <div class="flex flex-col">
+            <label class="text-[#637169]" for="">Nom commun</label>
+            <input
+              class="border-1 text-[#183B30]"
+              type="text"
+              placeholder="Ex.Basilic"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[#637169]" for="">Nom scientifique</label>
+            <input
+              class="border-1 text-[#183B30]"
+              type="text"
+              placeholder="Ex.Ocimum basilicum"
+            />
+          </div>
+          <div class="flex justify-between  w-full gap-4">
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Catégorie</label>
+              <select class="border-1 text-[#183B30]" name="" id="">
                 <option value="">Intérieur</option>
                 <option value="">Aromatique</option>
                 <option value="">Arbre fruitier</option>
                 <option value="">Succulente</option>
-            </select>
-            <label for="">Exposition</label>
-            <select name="" id="">
-                <option value="">Plein soleil </option>
+              </select>
+            </div>
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Exposition</label>
+              <select class="border-1 text-[#183B30]" name="" id="">
+                <option value="">Plein soleil</option>
                 <option value="">Lumiére vive</option>
-                <option value="">lumière indirecte  </option>
-                <option value="">Mi-ombre </option>
-            </select>
-            <label for="">Quantité</label>
-            <input type="number">
-            <label for="">Prix unitaire (DH)</label>
-            <input type="text" placeholder="0">
-
+                <option value="">lumière indirecte</option>
+                <option value="">Mi-ombre</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-between  w-full gap-4">
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Quantité</label>
+              <input
+                class="border-1 border-[#637169] text-[#183B30]"
+                type="number"
+              />
+            </div>
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Prix unitaire (DH)</label>
+              <input
+                class="border-1 text-[#183B30]"
+                type="text"
+                placeholder="0"
+              />
+            </div>
+          </div>
+          <div>
+            <button class="text-[#637169]">Annuler</button>
+            <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">Ajouter à l'inventaire</button>
+          </div>
         </form>
-        <button>Annuler</button>
-        <button>Ajouter à l'inventaire</button>
       </div>
 
       <main></main>
