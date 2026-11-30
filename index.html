@@ -9,11 +9,16 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="flex font-['Manrope']">
-    <aside class="  border-r-2 border-gray-100 flex flex-col  w-xs   min-h-screen px-5 py-5 px-10 py-2 gap-5">
-      <div class=" flex items-center gap-1  ">
+    <aside
+      class="border-r-2 border-gray-100 flex flex-col w-xs min-h-screen px-5 py-5 px-10 py-2 gap-5"
+    >
+      <div class="flex items-center gap-1">
         <i class="fa-solid fa-leaf text-[#80AD5D] text-2xl"></i>
         <div class="flex items-baseline">
           <span class="text-2xl font-bold text-[#153D30]">Flora</span>
@@ -21,33 +26,81 @@
         </div>
       </div>
       <nav class="">
-        <ul class=" flex flex-col gap-5" >
+        <ul class="flex flex-col gap-5">
           <li class=" ">
-            <a href="" class="flex items-center gap-2 px-2 py-2 text-[#637169]  rounded-xl hover:bg-[#E1EFE5]  hover:text-[#1D6B4F]">
-              <i class="fa-solid fa-table-cells-large text-l  "></i>
+            <a
+              href=""
+              class="flex items-center gap-2 px-2 py-2 text-[#637169] rounded-xl hover:bg-[#E1EFE5] hover:text-[#1D6B4F]"
+            >
+              <i class="fa-solid fa-table-cells-large text-l"></i>
               <span>Vue d'ensemble</span>
             </a>
           </li>
           <li>
-            <a href="" class="flex items-center gap-2 px-2 py-2 text-[#637169]  rounded-xl hover:bg-[#E1EFE5]  hover:text-[#1D6B4F]">
+            <a
+              href=""
+              class="flex items-center gap-2 px-2 py-2 text-[#637169] rounded-xl hover:bg-[#E1EFE5] hover:text-[#1D6B4F]"
+            >
               <i class="fa-solid fa-box"></i>
               <span>Inventaire</span>
             </a>
           </li>
           <li>
-            <a href="" class="flex items-center gap-2 px-2 py-2 text-[#637169] rounded-xl hover:bg-[#E1EFE5]  hover:text-[#1D6B4F]">
+            <a
+              href=""
+              class="flex items-center gap-2 px-2 py-2 text-[#637169] rounded-xl hover:bg-[#E1EFE5] hover:text-[#1D6B4F]"
+            >
               <i class="fa-solid fa-cloud"></i>
               <span>Météo</span>
             </a>
           </li>
         </ul>
-       
       </nav>
     </aside>
+    <div class="bg-[#F6F8F4] w-full">
+      <header class="flex justify-between p-10 items-center">
+        <div class="">
+          <h1 class="text-2xl text-[#183B30]">Inventaire</h1>
+          <p class="text-xs text-[#718078]">Gérez le stock de la pépinière</p>
+        </div>
 
-    <main class="bg-[#E1EFE5]">
-        
-      
-    </main>
+        <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
+          <span class="text-l">+Ajouter une plante</span>
+        </button>
+      </header>
+      <div>
+        <p>INVENTAIRE</p>
+        <h3>Ajouter une plante</h3>
+        <form action="">
+            <label for="">Nom commun</label>
+            <input type="text" placeholder="Ex.Basilic">
+            <label for="">Nom scientifique</label>
+            <input type="text" placeholder="Ex.Ocimum basilicum">
+            <label for="">Catégorie</label>
+            <select name="" id="">
+                <option value="">Intérieur</option>
+                <option value="">Aromatique</option>
+                <option value="">Arbre fruitier</option>
+                <option value="">Succulente</option>
+            </select>
+            <label for="">Exposition</label>
+            <select name="" id="">
+                <option value="">Plein soleil </option>
+                <option value="">Lumiére vive</option>
+                <option value="">lumière indirecte  </option>
+                <option value="">Mi-ombre </option>
+            </select>
+            <label for="">Quantité</label>
+            <input type="number">
+            <label for="">Prix unitaire (DH)</label>
+            <input type="text" placeholder="0">
+
+        </form>
+        <button>Annuler</button>
+        <button>Ajouter à l'inventaire</button>
+      </div>
+
+      <main></main>
+    </div>
   </body>
 </html>
