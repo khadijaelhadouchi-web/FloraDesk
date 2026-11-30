@@ -16,7 +16,7 @@
   </head>
   <body class="flex font-['Manrope']">
     <aside
-      class="border-r-2 border-gray-100 flex flex-col w-xs min-h-screen px-5 py-5 px-10 py-2 gap-5"
+      class="border-r-2 border-gray-100 flex flex-col w-xs min-h-screen px-5 py-5 px-10 py-2 gap-5 hidden md:flex "
     >
       <div class="flex items-center gap-1">
         <i class="fa-solid fa-leaf text-[#80AD5D] text-2xl"></i>
@@ -68,13 +68,13 @@
           <span class="text-l">+Ajouter une plante</span>
         </button>
       </header>
-      <div class="border-2 bg-[#ffffff]">
+      <div class="border-2 bg-[#ffffff] hidden">
         <div class="flex flex-col px-7 pt-4">
           <h3 class="text-[#183B30] text-xl">INVENTAIRE</h3>
           <p>Ajouter une plante</p>
         </div>
 
-        <form action="" class="p-7 flex flex-col gap-5">
+        <form action="" class="p-7 flex flex-col gap-5  ">
           <div class="flex flex-col">
             <label class="text-[#637169]" for="">Nom commun</label>
             <input
@@ -138,32 +138,32 @@
       </div>
 
       <main>
-        <section>
-          <article>
-            <div>
-              <i class="fa-solid fa-leaf"></i>
+        <section class="grid grid-cols-1 gap-4 md:grid-cols-3 p-2">
+          <article class="bg-[#ffffff] border-1 border-gray-300 rounded-lg p-4 flex items-center gap-5">
+            <div class="bg-[#E1EFE5]  rounded-xl p-2">
+              <i class="fa-solid fa-leaf text-[#3E805B] text-lg"></i>
             </div>
             <div>
-              <h4>Références en stock</h4>
-              <p>6</p>
-            </div>
-          </article>
-          <article>
-            <div>
-              <i class="fa-solid fa-box"></i>
-            </div>
-            <div>
-              <h4>Unités disponibles</h4>
-              <p>6</p>
+              <h4 class="text-[#7A8880] font-medium">Références en stock</h4>
+              <p class="text-[#193D31] font-semibold">6</p>
             </div>
           </article>
-          <article>
-            <div>
-              <p>DH</p>
+          <article class="bg-[#ffffff] border-1 border-gray-300 rounded-lg p-4 flex items-center gap-5">
+            <div class="bg-[#E1EDEF]  rounded-xl p-2">
+              <i class="fa-solid fa-box text-[#437682] text-lg"></i>
             </div>
             <div>
-              <h4>Valeur du stock</h4>
-              <p>65872 DH</p>
+              <h4 class="text-[#7A8880] font-medium">Unités disponibles</h4>
+              <p class="text-[#193D31] font-semibold">55</p>
+            </div>
+          </article>
+          <article class="bg-[#ffffff] border-1 border-gray-300 rounded-lg p-4 flex items-center gap-5">
+            <div class="bg-[#F5ECD1]  rounded-xl p-2">
+              <p class="text-[#997821] text-lg font-semibold">DH</p>
+            </div>
+            <div>
+              <h4 class="text-[#7A8880] font-medium">Valeur du stock</h4>
+              <p class="text-[#193D31] font-semibold">65872 DH</p>
             </div>
           </article>
         </section>
