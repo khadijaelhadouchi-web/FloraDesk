@@ -3,6 +3,9 @@ fetch("./plants.json")
   .then((data) => {
     console.log(data.plants);
     affichageData(data.plants);
+    referenceStock(data.plants)
+     numbreQuantity(data.plants)
+     numbreStock(data.plants)
   });
 
 
@@ -24,7 +27,7 @@ function creerElement(tagName, classList, content) {
 }
 
 function transformeClass(text ){
-    let result =text.split(" ");
+    let result =text.split(",");
     return result
     // return result.join(" ");
     // return text.split(",").join(" ")
@@ -33,7 +36,7 @@ function transformeClass(text ){
 function generateCard(element){
     let article=creerElement("article",transformeClass("bg-white border border-stone-200 rounded-xl p-5"),"");
     
-    console.log( article)
+    // console.log( article)
     let divImag=creerElement("div",transformeClass("h-40 bg-green-100 rounded-lg overflow-hidden"),"");
     // article.appendChild(divImag)
     let image=creerElement("img",transformeClass("w-full h-full object-cover"),"");
@@ -63,9 +66,29 @@ function generateCard(element){
 
 console.log("ggg jjjj poppop yyy".split(" "));
 console.log("ggg jjjj poppop yyy".split(","));
-console.log("ggg jjjj poppop yyy".split(",").join(" "));
+console.log("ggg jjjj poppop yyy".split(" ,").join(" "));
+ function referenceStock(data){
+    console.log( data.length)
+    let pReference=document.getElementById("referenceStock")
+    pReference.innerText=data.length;
+ }
+  function numbreQuantity(data){
+    let pDesponibles=document.getElementById("unitesDesponibles")
+    let total=0;
+    data.forEach(element=>{
+        total+=element.quantity
+    })
+    pDesponibles.innerText= total
 
-
+  }
+  function numbreStock(data){
+    let pStock=document.getElementById("valeurStock")
+    let total=0;
+    data.forEach(element=>{
+        total+=element.quantity*element.price 
+    })
+    pStock.innerText=`${total}DH`
+  }
 
 // function affichageData(data) {
 //   let cards = document.getElementById("#containerPlant");
