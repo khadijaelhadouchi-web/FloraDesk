@@ -1,3 +1,4 @@
+let arryData=[]
 fetch("./plants.json")
   .then((reponse) => reponse.json())
   .then((data) => {
@@ -6,6 +7,7 @@ fetch("./plants.json")
     referenceStock(data.plants);
     numbreQuantity(data.plants);
     numbreStock(data.plants);
+    arryData=data.plants;
   });
 
 function affichageData(data) {
@@ -120,3 +122,37 @@ function numbreStock(data) {
  
   pStock.innerText = `${total}DH`;
 }
+const form=document.forms["form-ajouter"];
+  function ajouterPlanter(name,scientificName,category,exposition,watering,quantity,price,image){
+    let plante={
+        id:Date.now(),
+        name:name,
+        scientificName:scientificName,
+        category:category,
+        exposition:exposition,
+        watering:watering,
+        quantity:quantity,
+        price:price,
+        image:image,
+
+    
+    }
+    return plante
+   
+  }
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+
+    console.log(event)
+    const name=form.name.value;
+    const scientificName=form.scientificName.value;
+    const category=form.category.value;
+    const exposition=form.exposition.value;
+    const watering=form.watering.value;
+    const quantity=form.quantity.value;
+    const price=form.price.value;
+    const image=form.image.value;
+//    ajouterPlanter(name,scientificName,category,exposition,watering,quantity,price,image);
+   arryData.push(ajouterPlanter(name,scientificName,category,exposition,watering,quantity,price,image))
+   console.log(arryData)
+  })
