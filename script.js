@@ -1,4 +1,6 @@
 let arryData=[]
+let errorMessage=document.querySelector("#errorMessage")
+console.log(errorMessage)
 fetch("./plants.json")
   .then((reponse) => reponse.json())
   .then((data) => {
@@ -137,6 +139,7 @@ const form=document.forms["form-ajouter"];
 
     
     }
+    validation(plante)
     return plante
    
   }
@@ -156,3 +159,34 @@ const form=document.forms["form-ajouter"];
    arryData.push(ajouterPlanter(name,scientificName,category,exposition,watering,quantity,price,image))
    console.log(arryData)
   })
+   function isNotEmpty(input){
+    if(input!==""){
+        return true;
+    }else{
+        return false;
+    }
+   }
+    function validation(plante){
+        console.log(plante)
+       if(!isNotEmpty(plante.name)) {
+         errorMessage.innerText="is empty";
+       }else{
+        errorMessage.classList.toggle("hidden")
+       }
+        if(plante.price){
+            errorMessage.classList.toggle("hidden")
+        }else{
+            errorMessage.innerText="prix doit etre positif"
+        }
+    }
+    function prixPositif(prix){
+        if(Number(prix)>0){
+            return true
+        }else{
+            return false
+        }
+
+    }
+    function validQuantite(){
+        
+    }
