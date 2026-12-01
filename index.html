@@ -88,7 +88,7 @@
           <div class="flex flex-col">
             <label class="text-[#637169]" for="">Nom scientifique</label>
             <input
-            name="scientificName"
+              name="scientificName"
               class="border text-[#183B30]"
               type="text"
               placeholder="Ex.Ocimum basilicum"
@@ -119,7 +119,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Quantité</label>
               <input
-              name="quantity"
+                name="quantity"
                 class="border border-[#637169] text-[#183B30]"
                 type="number"
               />
@@ -127,7 +127,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Prix unitaire (DH)</label>
               <input
-              name="price"
+                name="price"
                 class="border text-[#183B30]"
                 type="text"
                 placeholder="0"
@@ -145,14 +145,17 @@
           <div class="flex flex-col">
             <label class="text-[#637169]" for="">URL de l'image</label>
             <input
-            name="image"
+              name="image"
               class="border text-[#183B30]"
               type="text"
               placeholder="Ex.https://images..."
             />
           </div>
           <div class="flex justify-between">
-            <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2" type="submit">
+            <button
+              class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2"
+              type="submit"
+            >
               Ajouter à l'inventaire
             </button>
             <button class="text-[#637169]">Annuler</button>
@@ -233,38 +236,52 @@
             </select>
           </div>
         </section>
-        <section class="border">
-          <div>
+        <section class="text-[#FFFFFF] bg-[#18352B] rounded-lg p-4 m-4 gap-3 flex flex-col">
+          <div class="flex items-center gap-1 text-[#9FC6AD] text-xs font-medium">
             <i class="fa-solid fa-tower-broadcast"></i>
             <p>EN DIRECT</p>
           </div>
           <h3>Météo de la ferme</h3>
-          <input type="text" />
-          <button></button>
-          <div>
-            <p>Marrakech</p>
-            <p>22°</p>
+          <form action="">
+            <input class="border" type="text" />
+            <button class="border bg-[#80AD5D]">§§§</button>
+          </form>
+
+          <div class="flex justify-between items-center">
             <div>
-              <i class="fa-solid fa-sun"></i>
+              <p class="text-[#9FC6AD] text-sm">Marrakech</p>
+              <p class="text-6xl font-bold">22°</p>
+            </div>
+
+            <div class=" flex flex-col items-center gap-2">
+              <i class="fa-solid fa-sun text-[#F3D888] text-4xl"></i>
               <p>Ensoleillé</p>
             </div>
           </div>
-          <div>
-            <div>
-              <p>Vent</p>
-              <p>4 km/h</p>
-              <i class="fa-solid fa-wind"></i>
+          <div class=" flex w-full gap-5">
+            <div class="border rounded-tr-4xl  rounded-bl-4xl w1/2 flex items-center gap-4 p-4">
+              <i class="fa-solid fa-wind text-[#9FC6AD]"></i>
+              <div>
+                <p class="text-[#9FC6AD]">Vent</p>
+                <p>4 km/h</p>
+              </div>
             </div>
-            <div>
-              <p>Précipitations</p>
-              <p>0 mm</p>
-              <i class="fa-solid fa-cloud-rain"></i>
+            <div class="border rounded-tr-4xl rounded-bl-4xl   w1/2 flex items-center gap-4 p-4">
+              <i class="fa-solid fa-cloud-rain text-[#9FC6AD]"></i>
+              <div class=" ">
+                <p class="text-[#9FC6AD]">Précipitations</p>
+                <p>0 mm</p>
+              </div>
             </div>
           </div>
-          <div>
+          <div class=" rounded-xl border  flex items-center gap-3 p-4">
+            <i class="fa-solid fa-leaf text-[#3E805B] text-2xl"></i>
+            <div >
             <p>Conseil d’entretien</p>
-            <p>Conditions idéales : arrosez tôt le matin.</p>
+            <p class="text-[#9FC6AD]">Conditions idéales : arrosez tôt le matin.</p>
           </div>
+          </div>
+          
         </section>
         <section
           id="containerPlant"
