@@ -68,7 +68,7 @@
           <span class="text-l">+Ajouter une plante</span>
         </button>
       </header>
-      <div class="border-2 bg-[#ffffff]  m-10 rounded-3xl  hidden">
+      <div class="border-2 bg-[#ffffff]  m-10 rounded-3xl  ">
         <div class="flex flex-col px-7 pt-4">
           <h3 class="text-[#183B30] text-xl">INVENTAIRE</h3>
           <p>Ajouter une plante</p>
@@ -78,7 +78,7 @@
           <div class="flex flex-col">
             <label class="text-[#637169]" for="">Nom commun</label>
             <input
-              class="border-1 text-[#183B30]"
+              class="border text-[#183B30]"
               type="text"
               placeholder="Ex.Basilic"
             />
@@ -86,7 +86,7 @@
           <div class="flex flex-col">
             <label class="text-[#637169]" for="">Nom scientifique</label>
             <input
-              class="border-1 text-[#183B30]"
+              class="border text-[#183B30]"
               type="text"
               placeholder="Ex.Ocimum basilicum"
             />
@@ -94,7 +94,7 @@
           <div class="flex justify-between w-full gap-4">
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Catégorie</label>
-              <select class="border-1 text-[#183B30]" name="" id="">
+              <select class="border text-[#183B30]" name="" id="">
                 <option value="">Intérieur</option>
                 <option value="">Aromatique</option>
                 <option value="">Arbre fruitier</option>
@@ -103,7 +103,7 @@
             </div>
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Exposition</label>
-              <select class="border-1 text-[#183B30]" name="" id="">
+              <select class="border text-[#183B30]" name="" id="">
                 <option value="">Plein soleil</option>
                 <option value="">Lumiére vive</option>
                 <option value="">lumière indirecte</option>
@@ -115,14 +115,14 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Quantité</label>
               <input
-                class="border-1 border-[#637169] text-[#183B30]"
+                class="border border-[#637169] text-[#183B30]"
                 type="number"
               />
             </div>
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Prix unitaire (DH)</label>
               <input
-                class="border-1 text-[#183B30]"
+                class="border text-[#183B30]"
                 type="text"
                 placeholder="0"
               />
@@ -167,18 +167,18 @@
             </div>
           </article>
         </section>
-        <section>
-          <h2> Inventaire des plantes</h2>
-          <div>
-            <input type="text" placeholder="Rechercher une plante...">
-            <select name="" id="">
+        <section class="p-4">
+          <h2 class="text-[#183B30] font-bold text-xl"> Inventaire des plantes</h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <input type="text" placeholder="Rechercher une plante..." class="  col-span-2 md:col-span-1 bg-white text-[#183B30] border border-gray-300 rounded-md hover:border-[#1D6B4F]">
+            <select name="" id="" class=" bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5] ">
               <option value="">Toutes</option>
               <option value="">Intérieur</option>
               <option value="">Aromatique</option>
               <option value="">Arbre fruitier</option>
               <option value="">Succulent</option>
             </select>
-            <select name="" id="">
+            <select name="" id="" class=" bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F]  hover:bg-[#E1EFE5]">
               <option value="">Nom A-Z</option>
               <option value="">Nom Z-A</option>
               <option value="">Prix croissant</option>
