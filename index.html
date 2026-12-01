@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex font-['Manrope']">
+    <aside
+      class="border-r-2 border-gray-100 flex flex-col w-xs min-h-screen px-5 py-5 px-10 py-2 gap-5 hidden md:flex"
+    >
+      <div class="flex items-center gap-1">
+        <i class="fa-solid fa-leaf text-[#80AD5D] text-2xl"></i>
+        <div class="flex items-baseline">
+          <span class="text-2xl font-bold text-[#153D30]">Flora</span>
+          <span class="text-lg text-[#80AD5D]">Desk</span>
+        </div>
+      </div>
+      <nav class="">
+        <ul class="flex flex-col gap-5">
+          <li class=" ">
+            <a
+              href=""
+              class="flex items-center gap-2 px-2 py-2 text-[#637169] rounded-xl hover:bg-[#E1EFE5] hover:text-[#1D6B4F]"
+            >
+              <i class="fa-solid fa-table-cells-large text-l"></i>
+              <span>Vue d'ensemble</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href=""
+              class="flex items-center gap-2 px-2 py-2 text-[#637169] rounded-xl hover:bg-[#E1EFE5] hover:text-[#1D6B4F]"
+            >
+              <i class="fa-solid fa-box"></i>
+              <span>Inventaire</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href=""
+              class="flex items-center gap-2 px-2 py-2 text-[#637169] rounded-xl hover:bg-[#E1EFE5] hover:text-[#1D6B4F]"
+            >
+              <i class="fa-solid fa-cloud"></i>
+              <span>Météo</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="bg-[#F6F8F4] w-full">
+      <header class="flex justify-between p-10 items-center">
+        <div class="">
+          <h1 class="text-2xl text-[#183B30]">Inventaire</h1>
+          <p class="text-xs text-[#718078]">Gérez le stock de la pépinière</p>
+        </div>
+
+        <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
+          <span class="text-l">+Ajouter une plante</span>
+        </button>
+      </header>
+      <div class="border-2 bg-[#ffffff] m-10 rounded-3xl">
+        <div class="flex flex-col px-7 pt-4">
+          <h3 class="text-[#183B30] text-xl">INVENTAIRE</h3>
+          <p>Ajouter une plante</p>
+        </div>
+
+        <form name="form-ajouter" action="" class="p-7 flex flex-col gap-5">
+          <span id="errorMessage" class="text-red-500 text-sm"></span>
+          <div class="flex flex-col">
+            <label class="text-[#637169]" for="">Nom commun</label>
+            <input
+              name="name"
+              class="border text-[#183B30]"
+              type="text"
+              placeholder="Ex.Basilic"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[#637169]" for="">Nom scientifique</label>
+            <input
+            name="scientificName"
+              class="border text-[#183B30]"
+              type="text"
+              placeholder="Ex.Ocimum basilicum"
+            />
+          </div>
+          <div class="flex justify-between w-full gap-4">
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Catégorie</label>
+              <select class="border text-[#183B30]" name="category" id="">
+                <option value="Intérieur">Intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Ornementale">Ornementale</option>
+              </select>
+            </div>
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Exposition</label>
+              <select class="border text-[#183B30]" name="exposition" id="">
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Ombre">Ombre</option>
+                <option value="lumière indirecte">lumière indirecte</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-between w-full gap-4">
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Quantité</label>
+              <input
+              name="quantity"
+                class="border border-[#637169] text-[#183B30]"
+                type="number"
+              />
+            </div>
+            <div class="flex flex-col w-1/2">
+              <label class="text-[#637169]" for="">Prix unitaire (DH)</label>
+              <input
+              name="price"
+                class="border text-[#183B30]"
+                type="text"
+                placeholder="0"
+              />
+            </div>
+          </div>
+          <div class="flex flex-col w-full">
+            <label class="text-[#637169]" for="">Arrosage </label>
+            <select class="border text-[#183B30]" name="watering" id="">
+              <option value="Faible">Faible</option>
+              <option value="Modéré">Modéré</option>
+              <option value="Fréquent">Fréquent</option>
+            </select>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[#637169]" for="">URL de l'image</label>
+            <input
+            name="image"
+              class="border text-[#183B30]"
+              type="text"
+              placeholder="Ex.https://images..."
+            />
+          </div>
+          <div class="flex justify-between">
+            <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2" type="submit">
+              Ajouter à l'inventaire
+            </button>
+            <button class="text-[#637169]">Annuler</button>
+          </div>
+        </form>
+      </div>
+
+      <main>
+        <section class="grid grid-cols-1 gap-4 md:grid-cols-3 p-2">
+          <article
+            class="bg-[#ffffff] border border-gray-300 rounded-lg p-4 flex items-center gap-5"
+          >
+            <div class="bg-[#E1EFE5] rounded-xl p-2">
+              <i class="fa-solid fa-leaf text-[#3E805B] text-lg"></i>
+            </div>
+            <div>
+              <h4 class="text-[#7A8880] font-medium">Références en stock</h4>
+              <p id="referenceStock" class="text-[#193D31] font-semibold">6</p>
+            </div>
+          </article>
+          <article
+            class="bg-[#ffffff] border border-gray-300 rounded-lg p-4 flex items-center gap-5"
+          >
+            <div class="bg-[#E1EDEF] rounded-xl p-2">
+              <i class="fa-solid fa-box text-[#437682] text-lg"></i>
+            </div>
+            <div>
+              <h4 class="text-[#7A8880] font-medium">Unités disponibles</h4>
+              <p id="unitesDesponibles" class="text-[#193D31] font-semibold">
+                55
+              </p>
+            </div>
+          </article>
+          <article
+            class="bg-[#ffffff] border border-gray-300 rounded-lg p-4 flex items-center gap-5"
+          >
+            <div class="bg-[#F5ECD1] rounded-xl p-2">
+              <p class="text-[#997821] text-lg font-semibold">DH</p>
+            </div>
+            <div>
+              <h4 class="text-[#7A8880] font-medium">Valeur du stock</h4>
+              <p id="valeurStock" class="text-[#193D31] font-semibold">
+                65872 DH
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="p-4">
+          <h2 class="text-[#183B30] font-bold text-xl pb-4">
+            Inventaire des plantes
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <input
+              type="text"
+              placeholder="Rechercher une plante..."
+              class="col-span-2 md:col-span-1 bg-white text-[#183B30] border border-gray-300 rounded-md hover:border-[#1D6B4F]"
+            />
+            <select
+              name=""
+              id=""
+              class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
+            >
+              <option value="">Toutes</option>
+              <option value="">Intérieur</option>
+              <option value="">Aromatique</option>
+              <option value="">Arbre fruitier</option>
+              <option value="">Succulent</option>
+            </select>
+            <select
+              name=""
+              id=""
+              class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
+            >
+              <option value="">Nom A-Z</option>
+              <option value="">Nom Z-A</option>
+              <option value="">Prix croissant</option>
+              <option value="">Stock croissant</option>
+            </select>
+          </div>
+        </section>
+        <section>
+          <div>
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <p>EN DIRECT</p>
+          </div>
+          <h3>Météo de la ferme</h3>
+          <input type="text" />
+          <button></button>
+          <div>
+            <p>Marrakech</p>
+            <p>22°</p>
+            <div>
+              <i class="fa-solid fa-sun"></i>
+              <p>Ensoleillé</p>
+            </div>
+          </div>
+          <div>
+            <div>
+              <p>Vent</p>
+              <p>4 km/h</p>
+              <i class="fa-solid fa-wind"></i>
+            </div>
+            <div>
+              <p>Précipitations</p>
+              <p>0 mm</p>
+              <i class="fa-solid fa-cloud-rain"></i>
+            </div>
+          </div>
+          <div>
+            <p>Conseil d’entretien</p>
+            <p>Conditions idéales : arrosez tôt le matin.</p>
+          </div>
+        </section>
+        <section
+          id="containerPlant"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          <!-- <article class="bg-white border border-stone-200 rounded-xl p-5">
+          <div class="h-40 bg-green-100 rounded-lg overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
+              alt="Monstera" class="w-full h-full object-cover">
+          </div>
+          <h3 class="font-bold text-lg mt-4">Monstera</h3>
+          <p class="text-sm text-stone-500 italic">Monstera deliciosa</p>
+          <div class="mt-4 space-y-2 text-sm">
+            <p>Catégorie : <strong>Plante d'intérieur</strong></p>
+            <p>Prix : <strong>185 DH</strong></p>
+            <p>Stock : <strong>42 unités</strong></p>
+          </div>
+          <div class="flex gap-6 mt-4">
+            <button type="button" class="bg-red-800 p-1 text-red-200 rounded-xl">supprimer <i
+                class="fa-solid fa-trash"></i></button>
+            <button type="button" class="bg-green-800 p-1 text-green-200 rounded-xl">Modfier <i
+                class="fa-regular fa-pen-to-square"></i></button>
+          </div>
+        </article> -->
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
