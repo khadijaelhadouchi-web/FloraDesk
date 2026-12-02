@@ -7,7 +7,7 @@ fetch("./plants.json")
     console.log(data.plants);
      arryData = data.plants;
 
-    affichageData(data.plants);
+    affichageData(arryData);
 
     referenceStock(arryData);
     numbreQuantity(arryData);
@@ -94,6 +94,8 @@ function generateCard(element) {
     transformeClass("bg-red-800 p-1 text-red-200 rounded-xl"),
     "supprimer",
   );
+  btnSupprimer.addEventListener("click",()=>{supprimerPlante(element.id)}
+    )
   let iconSupprimer = creerElement(
     "i",
     transformeClass("fa-solid fa-trash"),
@@ -114,10 +116,16 @@ function generateCard(element) {
   divBtn.append(btnSupprimer, btnModfier);
   return article;
 }
+ function supprimerPlante(id){
+  arryData=arryData.filter(element=>id!==element.id);
+  affichageData(arryData)
+
+
+}
 
 function referenceStock(data) {
   let pReference = document.getElementById("referenceStock");
-  let total=data.reduce((acc)=>acc+1,0);
+  let total= data.filter(element=>element.quantity!=0).reduce((acc)=>acc+1,0);
   pReference.innerText = total;
 }
 function numbreQuantity(data) {
