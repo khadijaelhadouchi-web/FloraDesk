@@ -1,4 +1,5 @@
 let arryData = [];
+
 let errorMessage = document.querySelector("#errorMessage");
 console.log(errorMessage);
 fetch("./plants.json")
@@ -235,3 +236,14 @@ function isNotEmpty(input) {
 function prixPositif(prix) {
   if (prix <= 0) throw new Error("price negative");
 }
+function rechercheParNom(){
+let  inputRecherche=document.getElementById("rechercheName");
+console.log(inputRecherche)
+inputRecherche.addEventListener("input",()=>{
+ let resultRecherche=arryData.filter(plante=> plante.name.toUpperCase().includes(inputRecherche.value.toUpperCase()))
+ affichageData(resultRecherche)
+ console.log(resultRecherche)
+})
+
+}
+rechercheParNom()
