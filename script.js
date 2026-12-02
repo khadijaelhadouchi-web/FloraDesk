@@ -1,19 +1,24 @@
-let arryData=[]
-let errorMessage=document.querySelector("#errorMessage")
-console.log(errorMessage)
+let arryData = [];
+let errorMessage = document.querySelector("#errorMessage");
+console.log(errorMessage);
 fetch("./plants.json")
   .then((reponse) => reponse.json())
   .then((data) => {
     console.log(data.plants);
+     arryData = data.plants;
+
     affichageData(data.plants);
-    referenceStock(data.plants);
-    numbreQuantity(data.plants);
-    numbreStock(data.plants);
-    arryData=data.plants;
+
+    referenceStock(arryData);
+    numbreQuantity(arryData);
+    numbreStock(arryData);
+   
   });
 
 function affichageData(data) {
   let cards = document.getElementById("containerPlant");
+
+  cards.replaceChildren();
 
   data.forEach((element) => {
     let article = generateCard(element);
@@ -29,7 +34,6 @@ function creerElement(tagName, classList, content) {
       tag.classList.add(element);
     });
   }
-  //   tag.classList = classList;
   tag.innerText = content;
   return tag;
 }
@@ -55,7 +59,12 @@ function generateCard(element) {
     transformeClass("w-full h-full object-cover"),
     "",
   );
-  image.setAttribute("src", element.image);
+  image.setAttribute(
+    "src",
+    element.image !== ""
+      ? element.image
+      : "https://cdn.vectorstock.com/i/500p/06/30/cute-cartoon-plant-in-brown-pot-vector-62410630.jpg",
+  );
   divImag.appendChild(image);
   let h3 = creerElement(
     "h3",
@@ -108,87 +117,71 @@ function generateCard(element) {
 
 function referenceStock(data) {
   let pReference = document.getElementById("referenceStock");
-  pReference.innerText = data.length;
+  let total=data.reduce((acc)=>acc+1,0);
+  pReference.innerText = total;
 }
 function numbreQuantity(data) {
   let pDesponibles = document.getElementById("unitesDesponibles");
-  let total = data.reduce((total, p) => total + p.quantity, 0);
-  
+  let total = data.reduce((acc,p) => acc + p.quantity, 0);
+
   pDesponibles.innerText = total;
 }
 function numbreStock(data) {
-    let  total = data.reduce((total, p) => total + (p.quantity*p.price), 0)
-   
+  let total = data.reduce((acc, p) => acc +( p.quantity * p.price), 0);
+
   let pStock = document.getElementById("valeurStock");
- 
- 
+
   pStock.innerText = `${total}DH`;
 }
-const form=document.forms["form-ajouter"];
-  function ajouterPlanter(name,scientificName,category,exposition,watering,quantity,price,image){
-    let plante={
-        id:Date.now(),
-        name:name,
-        scientificName:scientificName,
-        category:category,
-        exposition:exposition,
-        watering:watering,
-        quantity:quantity,
-        price:price,
-        image:image,
+let form = document.forms["form-ajouter"];
 
-    
-    }
-    validation(plante)
-    return plante
-   
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  let plante = {
+    id: Date.now(),
+    name: form.name.value,
+    scientificName: form.scientificName.value,
+    category: Number(form.category.value),
+    exposition: form.exposition.value,
+    watering: form.watering.value,
+    quantity: Number(form.quantity.value),
+    price: Number(form.price.value),
+    image: form.image.value,
+  };
+
+  ajouterPlanter(plante);
+});
+
+function ajouterPlanter(plante) {
+  if (validation(plante)) {
+    errorMessage.classList.toggle("hidden");
+    arryData.push(plante);
+    referenceStock(arryData);
+    numbreQuantity(arryData);
+    numbreStock(arryData)
+    affichageData(arryData);
+    console.log(arryData);
+    form.reset();
+  } else {
+    errorMessage.classList.remove("hidden");
   }
-  form.addEventListener("submit",event=>{
-    event.preventDefault();
+}
 
-    console.log(event)
-    const name=form.name.value;
-    const scientificName=form.scientificName.value;
-    const category=form.category.value;
-    const exposition=form.exposition.value;
-    const watering=form.watering.value;
-    const quantity=form.quantity.value;
-    const price=form.price.value;
-    const image=form.image.value;
-//    ajouterPlanter(name,scientificName,category,exposition,watering,quantity,price,image);
-   arryData.push(ajouterPlanter(name,scientificName,category,exposition,watering,quantity,price,image))
-   console.log(arryData)
-  })
-   function isNotEmpty(input){
-    if(input!==""){
-        return true;
-    }else{
-        return false;
-    }
-   }
-    function validation(plante){
-        console.log(plante)
-       if(!isNotEmpty(plante.name)) {
-         errorMessage.innerText="is empty";
-       }else{
-        errorMessage.classList.toggle("hidden")
-       }
-        if(plante.price){
-            errorMessage.classList.toggle("hidden")
-        }else{
-            errorMessage.innerText="prix doit etre positif"
-        }
-    }
-    function prixPositif(prix){
-        if(Number(prix)>0){
-            return true
-        }else{
-            return false
-        }
+function validation(plante) {
+  try {
+    isNotEmpty(["Name", plante.name]);
 
-    }
-    function validQuantite(){
+    prixPositif(plante.price);
+    return true;
+  } catch (error) {
+    errorMessage.innerText = error.message;
+    return false;
+  }
+}
 
-    }
-
-
+function isNotEmpty(input) {
+  if (input[1] == "") throw new Error(`${input[0]} is empty`);
+}
+function prixPositif(prix) {
+  if (prix <= 0) throw new Error("price negative");
+}
