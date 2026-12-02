@@ -150,6 +150,7 @@
               type="text"
               placeholder="Ex.https://images..."
             />
+           <input type="hidden" name="id">
           </div>
           <div class="flex justify-between">
             <button
@@ -158,6 +159,7 @@
             >
               Ajouter à l'inventaire
             </button>
+            
             <button class="text-[#637169]">Annuler</button>
           </div>
         </form>
@@ -236,8 +238,13 @@
             </select>
           </div>
         </section>
-        <section class="text-[#FFFFFF] bg-[#18352B] rounded-lg p-4 m-4 gap-3 flex flex-col">
-          <div class="flex items-center gap-1 text-[#9FC6AD] text-xs font-medium">
+
+        <section
+          class="text-[#FFFFFF] bg-[#18352B] rounded-lg p-4 m-4 gap-3 flex flex-col"
+        >
+          <div
+            class="flex items-center gap-1 text-[#9FC6AD] text-xs font-medium"
+          >
             <i class="fa-solid fa-tower-broadcast"></i>
             <p>EN DIRECT</p>
           </div>
@@ -253,20 +260,24 @@
               <p class="text-6xl font-bold">22°</p>
             </div>
 
-            <div class=" flex flex-col items-center gap-2">
+            <div class="flex flex-col items-center gap-2">
               <i class="fa-solid fa-sun text-[#F3D888] text-4xl"></i>
               <p>Ensoleillé</p>
             </div>
           </div>
-          <div class=" flex w-full gap-5">
-            <div class="border rounded-tr-4xl  rounded-bl-4xl w1/2 flex items-center gap-4 p-4">
+          <div class="flex w-full gap-5">
+            <div
+              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
+            >
               <i class="fa-solid fa-wind text-[#9FC6AD]"></i>
               <div>
                 <p class="text-[#9FC6AD]">Vent</p>
                 <p>4 km/h</p>
               </div>
             </div>
-            <div class="border rounded-tr-4xl rounded-bl-4xl   w1/2 flex items-center gap-4 p-4">
+            <div
+              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
+            >
               <i class="fa-solid fa-cloud-rain text-[#9FC6AD]"></i>
               <div class=" ">
                 <p class="text-[#9FC6AD]">Précipitations</p>
@@ -274,14 +285,15 @@
               </div>
             </div>
           </div>
-          <div class=" rounded-xl border  flex items-center gap-3 p-4">
+          <div class="rounded-xl border flex items-center gap-3 p-4">
             <i class="fa-solid fa-leaf text-[#3E805B] text-2xl"></i>
-            <div >
-            <p>Conseil d’entretien</p>
-            <p class="text-[#9FC6AD]">Conditions idéales : arrosez tôt le matin.</p>
+            <div>
+              <p>Conseil d’entretien</p>
+              <p class="text-[#9FC6AD]">
+                Conditions idéales : arrosez tôt le matin.
+              </p>
+            </div>
           </div>
-          </div>
-          
         </section>
         <section
           id="containerPlant"

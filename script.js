@@ -5,14 +5,13 @@ fetch("./plants.json")
   .then((reponse) => reponse.json())
   .then((data) => {
     console.log(data.plants);
-     arryData = data.plants;
+    arryData = data.plants;
 
     affichageData(arryData);
 
     referenceStock(arryData);
     numbreQuantity(arryData);
     numbreStock(arryData);
-   
   });
 
 function affichageData(data) {
@@ -94,8 +93,9 @@ function generateCard(element) {
     transformeClass("bg-red-800 p-1 text-red-200 rounded-xl"),
     "supprimer",
   );
-  btnSupprimer.addEventListener("click",()=>{supprimerPlante(element.id)}
-    )
+  btnSupprimer.addEventListener("click", () => {
+    supprimerPlante(element.id);
+  });
   let iconSupprimer = creerElement(
     "i",
     transformeClass("fa-solid fa-trash"),
@@ -107,6 +107,11 @@ function generateCard(element) {
     transformeClass("bg-green-800 p-1 text-green-200 rounded-xl"),
     "Modfier",
   );
+
+  btnModfier.addEventListener("click", () => {
+    remplirForm(element);
+  });
+
   let iconModfier = creerElement(
     "i",
     transformeClass("fa-regular fa-pen-to-square"),
@@ -116,26 +121,55 @@ function generateCard(element) {
   divBtn.append(btnSupprimer, btnModfier);
   return article;
 }
- function supprimerPlante(id){
-  arryData=arryData.filter(element=>id!==element.id);
-  affichageData(arryData)
-
-
+function supprimerPlante(id) {
+  if(confirm("tu est sure suupremier")){
+  arryData = arryData.filter((element) => id !== element.id);
+  
+  referenceStock(arryData);
+  numbreStock(arryData);
+  numbreQuantity(arryData);
+  affichageData(arryData);
+  }
+}
+function remplirForm(plante) {
+  form.name.value = plante.name;
+  form.scientificName.value = plante.scientificName;
+  form.category.value = plante.category;
+  form.exposition.value = plante.exposition;
+  form.watering.valu = plante.watering;
+  form.quantity.value = plante.quantity;
+  form.price.value = plante.price;
+  form.image.value = plante.image;
+  form.id.value = plante.id;
+}
+function modifierPlante() {
+  let plante = arryData.find((plante) => plante.id == form.id.value);
+  plante.name = form.name.value;
+  ((plante.scientificName = form.scientificName.value),
+    (plante.category = form.category.value));
+  plante.exposition = form.exposition.value;
+  plante.watering = form.watering.value;
+  plante.quantity = Number(form.quantity.value);
+  plante.price = Number(form.price.value);
+  plante.image = form.image.value;
+  affichageData(arryData);
 }
 
 function referenceStock(data) {
   let pReference = document.getElementById("referenceStock");
-  let total= data.filter(element=>element.quantity!=0).reduce((acc)=>acc+1,0);
+  let total = data
+    .filter((element) => element.quantity != 0)
+    .reduce((acc) => acc + 1, 0);
   pReference.innerText = total;
 }
 function numbreQuantity(data) {
   let pDesponibles = document.getElementById("unitesDesponibles");
-  let total = data.reduce((acc,p) => acc + p.quantity, 0);
+  let total = data.reduce((acc, p) => acc + p.quantity, 0);
 
   pDesponibles.innerText = total;
 }
 function numbreStock(data) {
-  let total = data.reduce((acc, p) => acc +( p.quantity * p.price), 0);
+  let total = data.reduce((acc, p) => acc + p.quantity * p.price, 0);
 
   let pStock = document.getElementById("valeurStock");
 
@@ -145,19 +179,27 @@ let form = document.forms["form-ajouter"];
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  let plante = {
-    id: Date.now(),
-    name: form.name.value,
-    scientificName: form.scientificName.value,
-    category: Number(form.category.value),
-    exposition: form.exposition.value,
-    watering: form.watering.value,
-    quantity: Number(form.quantity.value),
-    price: Number(form.price.value),
-    image: form.image.value,
-  };
+  console.log(form.id.value)
 
-  ajouterPlanter(plante);
+  if (!form.id.value) {
+    let plante = {
+      id: Date.now(),
+      name: form.name.value,
+      scientificName: form.scientificName.value,
+      category: form.category.value,
+      exposition: form.exposition.value,
+      watering: form.watering.value,
+      quantity: Number(form.quantity.value),
+      price: Number(form.price.value),
+      image: form.image.value,
+    };
+
+    ajouterPlanter(plante);
+  } else {
+    modifierPlante();
+    form.id.value=""
+    form.reset();
+  }
 });
 
 function ajouterPlanter(plante) {
@@ -166,7 +208,7 @@ function ajouterPlanter(plante) {
     arryData.push(plante);
     referenceStock(arryData);
     numbreQuantity(arryData);
-    numbreStock(arryData)
+    numbreStock(arryData);
     affichageData(arryData);
     console.log(arryData);
     form.reset();
