@@ -123,13 +123,13 @@ function generateCard(element) {
   return article;
 }
 function supprimerPlante(id) {
-  if(confirm("tu est sure suupremier")){
-  arryData = arryData.filter((element) => id !== element.id);
-  
-  referenceStock(arryData);
-  numbreStock(arryData);
-  numbreQuantity(arryData);
-  affichageData(arryData);
+  if (confirm("tu est sure suupremier")) {
+    arryData = arryData.filter((element) => id !== element.id);
+
+    referenceStock(arryData);
+    numbreStock(arryData);
+    numbreQuantity(arryData);
+    affichageData(arryData);
   }
 }
 function remplirForm(plante) {
@@ -180,7 +180,7 @@ let form = document.forms["form-ajouter"];
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  console.log(form.id.value)
+  console.log(form.id.value);
 
   if (!form.id.value) {
     let plante = {
@@ -198,7 +198,7 @@ form.addEventListener("submit", (event) => {
     ajouterPlanter(plante);
   } else {
     modifierPlante();
-    form.id.value=""
+    form.id.value = "";
     form.reset();
   }
 });
@@ -236,14 +236,27 @@ function isNotEmpty(input) {
 function prixPositif(prix) {
   if (prix <= 0) throw new Error("price negative");
 }
-function rechercheParNom(){
-let  inputRecherche=document.getElementById("rechercheName");
-console.log(inputRecherche)
-inputRecherche.addEventListener("input",()=>{
- let resultRecherche=arryData.filter(plante=> plante.name.toUpperCase().includes(inputRecherche.value.toUpperCase()))
- affichageData(resultRecherche)
- console.log(resultRecherche)
-})
-
+function rechercheParNom() {
+  let inputRecherche = document.getElementById("rechercheName");
+  inputRecherche.addEventListener("input", () => {
+    let resultRecherche = arryData.filter(
+      (plante) =>
+        plante.name
+          .toUpperCase()
+          .includes(inputRecherche.value.toUpperCase()) ||
+        plante.scientificName
+          .toUpperCase()
+          .includes(inputRecherche.value.toUpperCase())
+    );
+    affichageData(resultRecherche);
+  });
 }
-rechercheParNom()
+rechercheParNom();
+function filterParCategorie() {
+  let selectCategory=document.getElementById("selectCategory");
+  selectCategory.addEventListener("change",()=>{
+    let resultSelect=arryData.filter(plante=>plante.category.includes(selectCategory.value))
+    affichageData(resultSelect)
+  })
+}
+filterParCategorie();
