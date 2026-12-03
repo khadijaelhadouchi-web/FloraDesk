@@ -5,16 +5,15 @@ console.log(errorMessage);
 fetch("./plants.json")
   .then((reponse) => reponse.json())
   .then((data) => {
-    console.log(data.plants);
+   
     arryData = data.plants;
-
     affichageData(arryData);
-
     referenceStock(arryData);
     numbreQuantity(arryData);
     numbreStock(arryData);
+    tri(arryData)
   });
-
+ 
 function affichageData(data) {
   let cards = document.getElementById("containerPlant");
 
@@ -203,6 +202,7 @@ form.addEventListener("submit", (event) => {
   }
 });
 
+
 function ajouterPlanter(plante) {
   if (validation(plante)) {
     errorMessage.classList.toggle("hidden");
@@ -237,8 +237,10 @@ function prixPositif(prix) {
   if (prix <= 0) throw new Error("price negative");
 }
 function rechercheParNom() {
+  
   let inputRecherche = document.getElementById("rechercheName");
   inputRecherche.addEventListener("input", () => {
+   
     let resultRecherche = arryData.filter(
       (plante) =>
         plante.name
@@ -257,6 +259,67 @@ function filterParCategorie() {
   selectCategory.addEventListener("change",()=>{
     let resultSelect=arryData.filter(plante=>plante.category.includes(selectCategory.value))
     affichageData(resultSelect)
+    tri(resultSelect)
   })
 }
 filterParCategorie();
+function tri(data){
+  let selectTri=document.getElementById("tri");
+  selectTri.addEventListener('change',()=>{
+
+    triPar(selectTri.value,data  );
+    // if(selectTri.value=="name-A"){
+    //  let sortAtoZ= data.toSorted((a,b)=> a.name.localeCompare(b.name)) 
+    //  affichageData(sortAtoZ)
+    // }
+    //  if(selectTri.value=="name-Z"){
+    //  let sortztoa= data.toSorted((a,b)=>b.name.localeCompare(a.name)) 
+    //  console.log(sortztoa)
+    //  affichageData(sortztoa)
+    // }
+    //  if(selectTri.value=="inventaire-Prix"){
+    //  let sortPrice= data.toSorted((a,b)=> a.price- b.price) 
+    //  affichageData(sortPrice)
+    // }
+    //  if(selectTri.value=="inventaire-Stock"){
+    //  let sortStok= data.toSorted((a,b)=> a.quantity- b.quantity) 
+    //  affichageData(sortStok)
+    // }
+    // if(selectTri.value==""){  
+    //  affichageData(data)
+    // }
+    
+   
+  })
+
+}
+function triPar(selectValue,data  ){
+  if(selectValue .includes("name")){
+       if(selectValue == "name-A" ){  
+        console.log("aa")  
+         return affichageData(data.toSorted((a,b)=> a.name.localeCompare(b.name)) )
+        }else{
+          console.log("zz")
+          return affichageData(data.toSorted((a,b)=> b.name.localeCompare(a.name)) )
+          
+        }
+  } 
+  if(selectValue .includes("inventaire")){
+       if(selectValue == "inventaire-Prix" ){    
+        console.log("price")
+         return affichageData(data.toSorted((a,b)=> a.price- b.price)  )
+        }else{
+          console.log("qauntity")
+          return affichageData(data.toSorted((a,b)=> a.quantity- b.quantity)  )
+        }
+  } else{
+     return affichageData(data)
+  }
+
+}
+
+
+
+
+
+
