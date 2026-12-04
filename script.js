@@ -84,13 +84,31 @@ function generateCard(element) {
   );
   let pCategorie = creerElement("p", "", `Categorie:${element.category}`);
   let pPrix = creerElement("p", "", `Prix:${element.price}`);
-  let pStock = creerElement("p", "", `Stock:${element.quantity}`);
+  let pStock;
+  if (element.quantity <=5) {
+     pStock = creerElement(
+      "p",
+      transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#A45048]"),
+      `Stock:${element.quantity}`,
+    );
+    
+  } else {
+    pStock = creerElement(
+      "p",
+      transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#578069]"),
+      `Stock:${element.quantity}`,
+    );
+   
+  }
+
   divInformation.append(pCategorie, pPrix, pStock);
   let divBtn = creerElement("div", transformeClass("flex gap-6 mt-4"), "");
   article.append(divImag, h3, pScientificName, divInformation, divBtn);
   let btnSupprimer = creerElement(
     "button",
-    transformeClass("bg-red-800 p-1 text-red-200 rounded-xl"),
+    transformeClass(
+      "shadow-lg shadow-[#A45048] border border-[#A45048] py-2 px-4 rounded-3xl",
+    ),
     "supprimer",
   );
   btnSupprimer.addEventListener("click", () => {
@@ -98,13 +116,15 @@ function generateCard(element) {
   });
   let iconSupprimer = creerElement(
     "i",
-    transformeClass("fa-solid fa-trash"),
+    transformeClass("fa-solid fa-trash text-[#A45048]"),
     "",
   );
   btnSupprimer.appendChild(iconSupprimer);
   let btnModfier = creerElement(
     "button",
-    transformeClass("bg-green-800 p-1 text-green-200 rounded-xl"),
+    transformeClass(
+      "shadow-lg shadow-[#578069] border border-[#1D6B4F] py-2 px-4 rounded-3xl",
+    ),
     "Modfier",
   );
 
@@ -114,7 +134,7 @@ function generateCard(element) {
 
   let iconModfier = creerElement(
     "i",
-    transformeClass("fa-regular fa-pen-to-square"),
+    transformeClass("fa-regular fa-pen-to-square text-[#1D6B4F]"),
     "",
   );
   btnModfier.appendChild(iconModfier);
@@ -180,7 +200,6 @@ let form = document.forms["form-ajouter"];
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  console.log(form.id.value);
 
   if (!form.id.value) {
     let plante = {
@@ -220,15 +239,14 @@ function ajouterPlanter(plante) {
 
 function validation(plante) {
   try {
-   
-    validateNom(["Nom",plante.name]);
-    validateNom(["Nom scientifique",plante.scientificName]);
-    
+    validateNom(["Nom", plante.name]);
+    validateNom(["Nom scientifique", plante.scientificName]);
+
     validateCategorie(plante.categorie);
     validateExposition(plante.exposition);
     validateQuantite(plante.quantity);
     validatePrix(plante.price);
-    validateWatering(plante.watering)
+    validateWatering(plante.watering);
     validateImage(plante.image);
     return true;
   } catch (error) {
@@ -256,7 +274,6 @@ function validateExposition(exposition) {
 }
 
 function validateQuantite(quantite) {
- 
   let result = /^[1-9]\d{0,5}$/.test(quantite);
 
   if (!result) throw new Error("Quantité invalide !");
