@@ -88,7 +88,7 @@
           <div class="flex flex-col">
             <label class="text-[#637169]" for="">Nom scientifique</label>
             <input
-            name="scientificName"
+              name="scientificName"
               class="border text-[#183B30]"
               type="text"
               placeholder="Ex.Ocimum basilicum"
@@ -98,6 +98,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Catégorie</label>
               <select class="border text-[#183B30]" name="category" id="">
+                <option value="" disabled selected>Choisir une catégorie</option>
                 <option value="Intérieur">Intérieur</option>
                 <option value="Aromatique">Aromatique</option>
                 <option value="Arbre fruitier">Arbre fruitier</option>
@@ -108,6 +109,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Exposition</label>
               <select class="border text-[#183B30]" name="exposition" id="">
+                <option value="" disabled selected>Choisir une exposition</option>
                 <option value="Plein soleil">Plein soleil</option>
                 <option value="Ombre">Ombre</option>
                 <option value="lumière indirecte">lumière indirecte</option>
@@ -119,7 +121,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Quantité</label>
               <input
-              name="quantity"
+                name="quantity"
                 class="border border-[#637169] text-[#183B30]"
                 type="number"
               />
@@ -127,7 +129,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Prix unitaire (DH)</label>
               <input
-              name="price"
+                name="price"
                 class="border text-[#183B30]"
                 type="text"
                 placeholder="0"
@@ -137,6 +139,8 @@
           <div class="flex flex-col w-full">
             <label class="text-[#637169]" for="">Arrosage </label>
             <select class="border text-[#183B30]" name="watering" id="">
+              <option value="" disabled selected>Choisir un arrosage</option>
+              
               <option value="Faible">Faible</option>
               <option value="Modéré">Modéré</option>
               <option value="Fréquent">Fréquent</option>
@@ -145,16 +149,21 @@
           <div class="flex flex-col">
             <label class="text-[#637169]" for="">URL de l'image</label>
             <input
-            name="image"
+              name="image"
               class="border text-[#183B30]"
               type="text"
               placeholder="Ex.https://images..."
             />
+           <input type="hidden" name="id">
           </div>
           <div class="flex justify-between">
-            <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2" type="submit">
+            <button
+              class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2"
+              type="submit"
+            >
               Ajouter à l'inventaire
             </button>
+            
             <button class="text-[#637169]">Annuler</button>
           </div>
         </form>
@@ -206,64 +215,90 @@
           </h2>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
             <input
+            id="rechercheName"
               type="text"
               placeholder="Rechercher une plante..."
               class="col-span-2 md:col-span-1 bg-white text-[#183B30] border border-gray-300 rounded-md hover:border-[#1D6B4F]"
             />
             <select
               name=""
-              id=""
+              id="selectCategory"
               class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
             >
               <option value="">Toutes</option>
-              <option value="">Intérieur</option>
-              <option value="">Aromatique</option>
-              <option value="">Arbre fruitier</option>
-              <option value="">Succulent</option>
+              <option value="Plante d'intérieur">Intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier"">Arbre fruitier</option>
+              <option value="Succulente">Succulent</option>
             </select>
             <select
               name=""
-              id=""
+              id="tri"
               class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
             >
-              <option value="">Nom A-Z</option>
-              <option value="">Nom Z-A</option>
-              <option value="">Prix croissant</option>
-              <option value="">Stock croissant</option>
+              <option value="">Toutes</option>
+              <option value="name-A">Nom A-Z</option>
+              <option value="name-Z">Nom Z-A</option>
+              <option value="inventaire-Prix"">Prix croissant</option>
+              <option value="inventaire-Stock">Stock croissant</option>
             </select>
           </div>
         </section>
-        <section>
-          <div>
+
+        <section
+          class="text-[#FFFFFF] bg-[#18352B] rounded-lg p-4 m-4 gap-3 flex flex-col"
+        >
+          <div
+            class="flex items-center gap-1 text-[#9FC6AD] text-xs font-medium"
+          >
             <i class="fa-solid fa-tower-broadcast"></i>
             <p>EN DIRECT</p>
           </div>
           <h3>Météo de la ferme</h3>
-          <input type="text" />
-          <button></button>
-          <div>
-            <p>Marrakech</p>
-            <p>22°</p>
+          <form action="">
+            <input class="border" type="text"  id="meteo" />
+            <button class="border bg-[#80AD5D]">§§§</button>
+          </form>
+
+          <div class="flex justify-between items-center">
             <div>
-              <i class="fa-solid fa-sun"></i>
+              <p class="text-[#9FC6AD] text-sm">Marrakech</p>
+              <p class="text-6xl font-bold">22°</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <i class="fa-solid fa-sun text-[#F3D888] text-4xl"></i>
               <p>Ensoleillé</p>
             </div>
           </div>
-          <div>
-            <div>
-              <p>Vent</p>
-              <p>4 km/h</p>
-              <i class="fa-solid fa-wind"></i>
+          <div class="flex w-full gap-5">
+            <div
+              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
+            >
+              <i class="fa-solid fa-wind text-[#9FC6AD]"></i>
+              <div>
+                <p class="text-[#9FC6AD]">Vent</p>
+                <p>4 km/h</p>
+              </div>
             </div>
-            <div>
-              <p>Précipitations</p>
-              <p>0 mm</p>
-              <i class="fa-solid fa-cloud-rain"></i>
+            <div
+              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
+            >
+              <i class="fa-solid fa-cloud-rain text-[#9FC6AD]"></i>
+              <div class=" ">
+                <p class="text-[#9FC6AD]">Précipitations</p>
+                <p>0 mm</p>
+              </div>
             </div>
           </div>
-          <div>
-            <p>Conseil d’entretien</p>
-            <p>Conditions idéales : arrosez tôt le matin.</p>
+          <div class="rounded-xl border flex items-center gap-3 p-4">
+            <i class="fa-solid fa-leaf text-[#3E805B] text-2xl"></i>
+            <div>
+              <p>Conseil d’entretien</p>
+              <p class="text-[#9FC6AD]">
+                Conditions idéales : arrosez tôt le matin.
+              </p>
+            </div>
           </div>
         </section>
         <section
@@ -292,6 +327,7 @@
         </section>
       </main>
     </div>
-    <script src="script.js"></script>
+    <script src="script.js" type="module"></script>
+    <script src="meteo.js" type="module"></script>
   </body>
 </html>
