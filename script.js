@@ -1,25 +1,37 @@
-let arryData = [];
 let errorMessage = document.querySelector("#errorMessage");
-console.log(errorMessage);
-fetch("./plants.json")
-  .then((reponse) => reponse.json())
-  .then((data) => {
-    arryData = data.plants;
-    affichageData(arryData);
-    referenceStock(arryData);
-    numbreQuantity(arryData);
-    numbreStock(arryData);
-    rechercheParNom();
-    filterParCategorie(arryData);
-    tri(arryData);
-  });
+let arryData = JSON.parse(localStorage.getItem("plants")) || [];
 
-function affichageData(data) {
+function getData() {
+  if (arryData.length == 0) {
+    fetch("./plants.json")
+      .then((reponse) => reponse.json())
+      .then((data) => {
+        arryData = data.plants;
+        main(arryData);
+        localStorage.setItem("plants", JSON.stringify(arryData));
+      });
+  } else {
+    main(arryData);
+  }
+}
+
+function main(arryData) {
+  affichageData(arryData);
+  referenceStock(arryData);
+  numbreQuantity(arryData);
+  numbreStock(arryData);
+  rechercheParNom();
+  filterParCategorie(arryData);
+  tri(arryData);
+}
+
+getData();
+
+function affichageData() {
   let cards = document.getElementById("containerPlant");
-
+  console.log("afficher");
   cards.replaceChildren();
-
-  data.forEach((element) => {
+  arryData.forEach((element) => {
     let article = generateCard(element);
     cards.appendChild(article);
   });
@@ -85,20 +97,18 @@ function generateCard(element) {
   let pCategorie = creerElement("p", "", `Categorie:${element.category}`);
   let pPrix = creerElement("p", "", `Prix:${element.price}`);
   let pStock;
-  if (element.quantity <=5) {
-     pStock = creerElement(
+  if (element.quantity <= 5) {
+    pStock = creerElement(
       "p",
       transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#A45048]"),
       `Stock:${element.quantity}`,
     );
-    
   } else {
     pStock = creerElement(
       "p",
       transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#578069]"),
       `Stock:${element.quantity}`,
     );
-   
   }
 
   divInformation.append(pCategorie, pPrix, pStock);
@@ -144,7 +154,7 @@ function generateCard(element) {
 function supprimerPlante(id) {
   if (confirm("tu est sure suupremier")) {
     arryData = arryData.filter((element) => id !== element.id);
-
+    localStorage.setItem("plants", JSON.stringify(arryData));
     referenceStock(arryData);
     numbreStock(arryData);
     numbreQuantity(arryData);
@@ -173,6 +183,7 @@ function modifierPlante() {
   plante.quantity = Number(form.quantity.value);
   plante.price = Number(form.price.value);
   plante.image = form.image.value;
+  localStorage.setItem("plants", JSON.stringify(arryData));
   affichageData(arryData);
 }
 
@@ -226,11 +237,13 @@ function ajouterPlanter(plante) {
   if (validation(plante)) {
     errorMessage.classList.toggle("hidden");
     arryData.push(plante);
+    localStorage.setItem("plants", JSON.stringify(arryData));
     referenceStock(arryData);
     numbreQuantity(arryData);
     numbreStock(arryData);
     affichageData(arryData);
     console.log(arryData);
+
     form.reset();
   } else {
     errorMessage.classList.remove("hidden");
