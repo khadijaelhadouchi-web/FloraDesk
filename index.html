@@ -98,6 +98,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Catégorie</label>
               <select class="border text-[#183B30]" name="category" id="">
+                <option value="" disabled selected>Choisir une catégorie</option>
                 <option value="Intérieur">Intérieur</option>
                 <option value="Aromatique">Aromatique</option>
                 <option value="Arbre fruitier">Arbre fruitier</option>
@@ -108,6 +109,7 @@
             <div class="flex flex-col w-1/2">
               <label class="text-[#637169]" for="">Exposition</label>
               <select class="border text-[#183B30]" name="exposition" id="">
+                <option value="" disabled selected>Choisir une exposition</option>
                 <option value="Plein soleil">Plein soleil</option>
                 <option value="Ombre">Ombre</option>
                 <option value="lumière indirecte">lumière indirecte</option>
@@ -137,6 +139,8 @@
           <div class="flex flex-col w-full">
             <label class="text-[#637169]" for="">Arrosage </label>
             <select class="border text-[#183B30]" name="watering" id="">
+              <option value="" disabled selected>Choisir un arrosage</option>
+              
               <option value="Faible">Faible</option>
               <option value="Modéré">Modéré</option>
               <option value="Fréquent">Fréquent</option>
@@ -252,7 +256,7 @@
           </div>
           <h3>Météo de la ferme</h3>
           <form action="">
-            <input class="border" type="text" />
+            <input class="border" type="text"  id="meteo" />
             <button class="border bg-[#80AD5D]">§§§</button>
           </form>
 
@@ -323,7 +327,7 @@
         </section>
       </main>
     </div>
-    <script src="script.js"></script>
-    <!-- <script src="meteo.js"></script> -->
+    <script src="script.js" type="module"></script>
+    <script src="meteo.js" type="module"></script>
   </body>
 </html>

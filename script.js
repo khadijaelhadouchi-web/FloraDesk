@@ -1,19 +1,19 @@
 let arryData = [];
-
 let errorMessage = document.querySelector("#errorMessage");
 console.log(errorMessage);
 fetch("./plants.json")
   .then((reponse) => reponse.json())
   .then((data) => {
-   
     arryData = data.plants;
     affichageData(arryData);
     referenceStock(arryData);
     numbreQuantity(arryData);
     numbreStock(arryData);
-    tri(arryData)
+    rechercheParNom();
+    filterParCategorie(arryData);
+    tri(arryData);
   });
- 
+
 function affichageData(data) {
   let cards = document.getElementById("containerPlant");
 
@@ -141,6 +141,7 @@ function remplirForm(plante) {
   form.price.value = plante.price;
   form.image.value = plante.image;
   form.id.value = plante.id;
+  form.scientificName.disabled = true;
 }
 function modifierPlante() {
   let plante = arryData.find((plante) => plante.id == form.id.value);
@@ -202,7 +203,6 @@ form.addEventListener("submit", (event) => {
   }
 });
 
-
 function ajouterPlanter(plante) {
   if (validation(plante)) {
     errorMessage.classList.toggle("hidden");
@@ -220,9 +220,16 @@ function ajouterPlanter(plante) {
 
 function validation(plante) {
   try {
-    isNotEmpty(["Name", plante.name]);
-
-    prixPositif(plante.price);
+   
+    validateNom(["Nom",plante.name]);
+    validateNom(["Nom scientifique",plante.scientificName]);
+    
+    validateCategorie(plante.categorie);
+    validateExposition(plante.exposition);
+    validateQuantite(plante.quantity);
+    validatePrix(plante.price);
+    validateWatering(plante.watering)
+    validateImage(plante.image);
     return true;
   } catch (error) {
     errorMessage.innerText = error.message;
@@ -230,17 +237,51 @@ function validation(plante) {
   }
 }
 
-function isNotEmpty(input) {
-  if (input[1] == "") throw new Error(`${input[0]} is empty`);
+function validateNom(nom) {
+  let result = /^[\p{L}\p{N}][\p{L}\p{N}\s'-]{1,49}$/u.test(nom[1]);
+
+  if (!result) throw new Error(`${nom[0]} invalide !`);
 }
-function prixPositif(prix) {
-  if (prix <= 0) throw new Error("price negative");
+
+function validateCategorie(categorie) {
+  let result = /^[\p{L}\s-]{2,30}$/u.test(categorie);
+
+  if (!result) throw new Error("Catégorie invalide !");
+}
+
+function validateExposition(exposition) {
+  let result = /^[\p{L}\s-]{2,30}$/u.test(exposition);
+
+  if (!result) throw new Error("Exposition invalide !");
+}
+
+function validateQuantite(quantite) {
+ 
+  let result = /^[1-9]\d{0,5}$/.test(quantite);
+
+  if (!result) throw new Error("Quantité invalide !");
+}
+
+function validatePrix(prix) {
+  let result = /^(0|[1-9]\d{0,7})(\.\d{1,2})?$/.test(prix);
+
+  if (!result || Number(prix) <= 0) throw new Error("Prix invalide !");
+}
+function validateWatering(watering) {
+  const result = /^(Faible|Modéré|Fréquent)$/.test(watering);
+  if (!result) {
+    throw new Error("Arrosage invalide !");
+  }
+}
+
+function validateImage(image) {
+  let result = /^(https?:\/\/[^\s/$.?#].[^\s]*)?$/.test(image);
+
+  if (!result) throw new Error("URL image invalide !");
 }
 function rechercheParNom() {
-  
   let inputRecherche = document.getElementById("rechercheName");
   inputRecherche.addEventListener("input", () => {
-   
     let resultRecherche = arryData.filter(
       (plante) =>
         plante.name
@@ -248,78 +289,51 @@ function rechercheParNom() {
           .includes(inputRecherche.value.toUpperCase()) ||
         plante.scientificName
           .toUpperCase()
-          .includes(inputRecherche.value.toUpperCase())
+          .includes(inputRecherche.value.toUpperCase()),
     );
     affichageData(resultRecherche);
+    filterParCategorie(resultRecherche);
+    tri(resultRecherche);
   });
 }
-rechercheParNom();
-function filterParCategorie() {
-  let selectCategory=document.getElementById("selectCategory");
-  selectCategory.addEventListener("change",()=>{
-    let resultSelect=arryData.filter(plante=>plante.category.includes(selectCategory.value))
-    affichageData(resultSelect)
-    tri(resultSelect)
-  })
+function filterParCategorie(data) {
+  let selectCategory = document.getElementById("selectCategory");
+  selectCategory.addEventListener("change", () => {
+    let resultSelect = data.filter((plante) =>
+      plante.category.includes(selectCategory.value),
+    );
+    affichageData(resultSelect);
+    tri(resultSelect);
+  });
 }
-filterParCategorie();
-function tri(data){
-  let selectTri=document.getElementById("tri");
-  selectTri.addEventListener('change',()=>{
-
-    triPar(selectTri.value,data  );
-    // if(selectTri.value=="name-A"){
-    //  let sortAtoZ= data.toSorted((a,b)=> a.name.localeCompare(b.name)) 
-    //  affichageData(sortAtoZ)
-    // }
-    //  if(selectTri.value=="name-Z"){
-    //  let sortztoa= data.toSorted((a,b)=>b.name.localeCompare(a.name)) 
-    //  console.log(sortztoa)
-    //  affichageData(sortztoa)
-    // }
-    //  if(selectTri.value=="inventaire-Prix"){
-    //  let sortPrice= data.toSorted((a,b)=> a.price- b.price) 
-    //  affichageData(sortPrice)
-    // }
-    //  if(selectTri.value=="inventaire-Stock"){
-    //  let sortStok= data.toSorted((a,b)=> a.quantity- b.quantity) 
-    //  affichageData(sortStok)
-    // }
-    // if(selectTri.value==""){  
-    //  affichageData(data)
-    // }
-    
-   
-  })
-
+function tri(data) {
+  let selectTri = document.getElementById("tri");
+  selectTri.addEventListener("change", () => {
+    let resultTri = triPar(selectTri.value, data);
+    affichageData(resultTri);
+    filterParCategorie(resultTri);
+    rechercheParNom(resultTri);
+  });
 }
-function triPar(selectValue,data  ){
-  if(selectValue .includes("name")){
-       if(selectValue == "name-A" ){  
-        console.log("aa")  
-         return affichageData(data.toSorted((a,b)=> a.name.localeCompare(b.name)) )
-        }else{
-          console.log("zz")
-          return affichageData(data.toSorted((a,b)=> b.name.localeCompare(a.name)) )
-          
-        }
-  } 
-  if(selectValue .includes("inventaire")){
-       if(selectValue == "inventaire-Prix" ){    
-        console.log("price")
-         return affichageData(data.toSorted((a,b)=> a.price- b.price)  )
-        }else{
-          console.log("qauntity")
-          return affichageData(data.toSorted((a,b)=> a.quantity- b.quantity)  )
-        }
-  } else{
-     return affichageData(data)
+function triPar(selectValue, data) {
+  if (selectValue.includes("name")) {
+    if (selectValue == "name-A") {
+      console.log("aa");
+      return data.toSorted((a, b) => a.name.localeCompare(b.name));
+    } else {
+      console.log("zz");
+      return data.toSorted((a, b) => b.name.localeCompare(a.name));
+    }
   }
-
+  if (selectValue.includes("inventaire")) {
+    if (selectValue == "inventaire-Prix") {
+      console.log("price");
+      return data.toSorted((a, b) => a.price - b.price);
+    } else {
+      console.log("qauntity");
+      return data.toSorted((a, b) => a.quantity - b.quantity);
+    }
+  } else {
+    return data;
+  }
 }
-
-
-
-
-
-
