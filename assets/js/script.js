@@ -3,10 +3,11 @@ let arryData = JSON.parse(localStorage.getItem("plants")) || [];
 
 function getData() {
   if (arryData.length == 0) {
-    fetch("./plants.json")
+    fetch("../data/plants.json")
       .then((reponse) => reponse.json())
       .then((data) => {
         arryData = data.plants;
+
         main(arryData);
         localStorage.setItem("plants", JSON.stringify(arryData));
       });
@@ -27,7 +28,7 @@ function main(arryData) {
 
 getData();
 
-function affichageData() {
+function affichageData(arryData) {
   let cards = document.getElementById("containerPlant");
   console.log("afficher");
   cards.replaceChildren();
@@ -56,43 +57,43 @@ function generateCard(element) {
   let article = creerElement(
     "article",
     transformeClass("bg-white border border-stone-200 rounded-xl p-5"),
-    "",
+    ""
   );
 
   let divImag = creerElement(
     "div",
     transformeClass("h-40 bg-green-100 rounded-lg overflow-hidden"),
-    "",
+    ""
   );
   // article.appendChild(divImag)
   let image = creerElement(
     "img",
     transformeClass("w-full h-full object-cover"),
-    "",
+    ""
   );
   image.setAttribute(
     "src",
     element.image !== ""
       ? element.image
-      : "https://cdn.vectorstock.com/i/500p/06/30/cute-cartoon-plant-in-brown-pot-vector-62410630.jpg",
+      : "https://cdn.vectorstock.com/i/500p/06/30/cute-cartoon-plant-in-brown-pot-vector-62410630.jpg"
   );
   divImag.appendChild(image);
   let h3 = creerElement(
     "h3",
     transformeClass("font-bold text-lg mt-4"),
-    `${element.name}`,
+    `${element.name}`
   );
   // article.appendChild(h3)
   let pScientificName = creerElement(
     "p",
     transformeClass("text-sm text-stone-500 italic"),
-    `${element.scientificName}`,
+    `${element.scientificName}`
   );
 
   let divInformation = creerElement(
     "div",
     transformeClass("mt-4 space-y-2 text-sm"),
-    "",
+    ""
   );
   let pCategorie = creerElement("p", "", `Categorie:${element.category}`);
   let pPrix = creerElement("p", "", `Prix:${element.price}`);
@@ -101,13 +102,13 @@ function generateCard(element) {
     pStock = creerElement(
       "p",
       transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#A45048]"),
-      `Stock:${element.quantity}`,
+      `Stock:${element.quantity}`
     );
   } else {
     pStock = creerElement(
       "p",
       transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#578069]"),
-      `Stock:${element.quantity}`,
+      `Stock:${element.quantity}`
     );
   }
 
@@ -117,9 +118,9 @@ function generateCard(element) {
   let btnSupprimer = creerElement(
     "button",
     transformeClass(
-      "shadow-lg shadow-[#A45048] border border-[#A45048] py-2 px-4 rounded-3xl",
+      "shadow-lg shadow-[#A45048] border border-[#A45048] py-2 px-4 rounded-3xl"
     ),
-    "supprimer",
+    "supprimer"
   );
   btnSupprimer.addEventListener("click", () => {
     supprimerPlante(element.id);
@@ -127,15 +128,15 @@ function generateCard(element) {
   let iconSupprimer = creerElement(
     "i",
     transformeClass("fa-solid fa-trash text-[#A45048]"),
-    "",
+    ""
   );
   btnSupprimer.appendChild(iconSupprimer);
   let btnModfier = creerElement(
     "button",
     transformeClass(
-      "shadow-lg shadow-[#578069] border border-[#1D6B4F] py-2 px-4 rounded-3xl",
+      "shadow-lg shadow-[#578069] border border-[#1D6B4F] py-2 px-4 rounded-3xl"
     ),
-    "Modfier",
+    "Modfier"
   );
 
   btnModfier.addEventListener("click", () => {
@@ -145,7 +146,7 @@ function generateCard(element) {
   let iconModfier = creerElement(
     "i",
     transformeClass("fa-regular fa-pen-to-square text-[#1D6B4F]"),
-    "",
+    ""
   );
   btnModfier.appendChild(iconModfier);
   divBtn.append(btnSupprimer, btnModfier);
@@ -222,7 +223,7 @@ form.addEventListener("submit", (event) => {
       watering: form.watering.value,
       quantity: Number(form.quantity.value),
       price: Number(form.price.value),
-      image: form.image.value,
+      image: form.image.value
     };
 
     ajouterPlanter(plante);
@@ -319,7 +320,7 @@ function rechercheParNom() {
           .includes(inputRecherche.value.toUpperCase()) ||
         plante.scientificName
           .toUpperCase()
-          .includes(inputRecherche.value.toUpperCase()),
+          .includes(inputRecherche.value.toUpperCase())
     );
     affichageData(resultRecherche);
     filterParCategorie(resultRecherche);
@@ -330,7 +331,7 @@ function filterParCategorie(data) {
   let selectCategory = document.getElementById("selectCategory");
   selectCategory.addEventListener("change", () => {
     let resultSelect = data.filter((plante) =>
-      plante.category.includes(selectCategory.value),
+      plante.category.includes(selectCategory.value)
     );
     affichageData(resultSelect);
     tri(resultSelect);
