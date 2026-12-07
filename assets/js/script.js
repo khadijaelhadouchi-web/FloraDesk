@@ -1,25 +1,59 @@
-let arryData = [];
 let errorMessage = document.querySelector("#errorMessage");
-console.log(errorMessage);
-fetch("./plants.json")
-  .then((reponse) => reponse.json())
-  .then((data) => {
-    arryData = data.plants;
-    affichageData(arryData);
-    referenceStock(arryData);
-    numbreQuantity(arryData);
-    numbreStock(arryData);
-    rechercheParNom();
-    filterParCategorie(arryData);
-    tri(arryData);
-  });
+let arryData = JSON.parse(localStorage.getItem("plants")) || [];
 
-function affichageData(data) {
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+
+const btnSubmit = document.getElementById("btnSubmit");
+const btnAnnuler = document.getElementById("btnAnnuler");
+const modal = document.getElementById("modal");
+const btnOpenModal = document.getElementById("btnOpenModal");
+
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("hidden");
+});
+
+btnOpenModal.addEventListener("click", () => {
+  modal.showModal();
+  btnSubmit.textContent = " Ajouter à l'inventaire";
+});
+btnAnnuler.addEventListener("click", () => {
+  form.reset();
+  modal.close();
+});
+
+function getData() {
+  if (arryData.length == 0) {
+    fetch("assets/data/plants.json")
+      .then((reponse) => reponse.json())
+      .then((data) => {
+        arryData = data.plants;
+
+        main(arryData);
+        localStorage.setItem("plants", JSON.stringify(arryData));
+      });
+  } else {
+    main(arryData);
+  }
+}
+
+function main(arryData) {
+  affichageData(arryData);
+  referenceStock(arryData);
+  numbreQuantity(arryData);
+  numbreStock(arryData);
+  rechercheParNom();
+  filterParCategorie(arryData);
+  tri(arryData);
+}
+
+getData();
+
+function affichageData(arryData) {
   let cards = document.getElementById("containerPlant");
-
+  console.log("afficher");
   cards.replaceChildren();
-
-  data.forEach((element) => {
+  arryData.forEach((element) => {
     let article = generateCard(element);
     cards.appendChild(article);
   });
@@ -44,68 +78,86 @@ function generateCard(element) {
   let article = creerElement(
     "article",
     transformeClass("bg-white border border-stone-200 rounded-xl p-5"),
-    "",
+    ""
   );
 
   let divImag = creerElement(
     "div",
     transformeClass("h-40 bg-green-100 rounded-lg overflow-hidden"),
-    "",
+    ""
   );
   // article.appendChild(divImag)
   let image = creerElement(
     "img",
     transformeClass("w-full h-full object-cover"),
-    "",
+    ""
   );
   image.setAttribute(
     "src",
     element.image !== ""
       ? element.image
-      : "https://cdn.vectorstock.com/i/500p/06/30/cute-cartoon-plant-in-brown-pot-vector-62410630.jpg",
+      : "https://cdn.vectorstock.com/i/500p/06/30/cute-cartoon-plant-in-brown-pot-vector-62410630.jpg"
   );
   divImag.appendChild(image);
   let h3 = creerElement(
     "h3",
     transformeClass("font-bold text-lg mt-4"),
-    `${element.name}`,
+    `${element.name}`
   );
   // article.appendChild(h3)
   let pScientificName = creerElement(
     "p",
     transformeClass("text-sm text-stone-500 italic"),
-    `${element.scientificName}`,
+    `${element.scientificName}`
   );
 
   let divInformation = creerElement(
     "div",
     transformeClass("mt-4 space-y-2 text-sm"),
-    "",
+    ""
   );
   let pCategorie = creerElement("p", "", `Categorie:${element.category}`);
   let pPrix = creerElement("p", "", `Prix:${element.price}`);
-  let pStock = creerElement("p", "", `Stock:${element.quantity}`);
+  let pStock;
+  if (element.quantity <= 5) {
+    pStock = creerElement(
+      "p",
+      transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#A45048]"),
+      `Stock:${element.quantity}`
+    );
+  } else {
+    pStock = creerElement(
+      "p",
+      transformeClass("border w-1/2 p-2 rounded-2xl text-center bg-[#578069]"),
+      `Stock:${element.quantity}`
+    );
+  }
+
   divInformation.append(pCategorie, pPrix, pStock);
   let divBtn = creerElement("div", transformeClass("flex gap-6 mt-4"), "");
   article.append(divImag, h3, pScientificName, divInformation, divBtn);
   let btnSupprimer = creerElement(
     "button",
-    transformeClass("bg-red-800 p-1 text-red-200 rounded-xl"),
-    "supprimer",
+    transformeClass(
+      "shadow-lg shadow-[#A45048] border border-[#A45048] py-2 px-4 rounded-3xl"
+    ),
+    "supprimer"
   );
   btnSupprimer.addEventListener("click", () => {
     supprimerPlante(element.id);
   });
   let iconSupprimer = creerElement(
     "i",
-    transformeClass("fa-solid fa-trash"),
-    "",
+    transformeClass("fa-solid fa-trash text-[#A45048]"),
+    ""
   );
   btnSupprimer.appendChild(iconSupprimer);
   let btnModfier = creerElement(
     "button",
-    transformeClass("bg-green-800 p-1 text-green-200 rounded-xl"),
-    "Modfier",
+    transformeClass(
+      "shadow-lg shadow-[#578069] border border-[#1D6B4F] py-2 px-4 rounded-3xl"
+    ),
+    "Modfier"
   );
 
   btnModfier.addEventListener("click", () => {
@@ -114,8 +166,8 @@ function generateCard(element) {
 
   let iconModfier = creerElement(
     "i",
-    transformeClass("fa-regular fa-pen-to-square"),
-    "",
+    transformeClass("fa-regular fa-pen-to-square text-[#1D6B4F]"),
+    ""
   );
   btnModfier.appendChild(iconModfier);
   divBtn.append(btnSupprimer, btnModfier);
@@ -124,7 +176,7 @@ function generateCard(element) {
 function supprimerPlante(id) {
   if (confirm("tu est sure suupremier")) {
     arryData = arryData.filter((element) => id !== element.id);
-
+    localStorage.setItem("plants", JSON.stringify(arryData));
     referenceStock(arryData);
     numbreStock(arryData);
     numbreQuantity(arryData);
@@ -132,6 +184,8 @@ function supprimerPlante(id) {
   }
 }
 function remplirForm(plante) {
+  modal.showModal();
+  btnSubmit.textContent = "Modifier";
   form.name.value = plante.name;
   form.scientificName.value = plante.scientificName;
   form.category.value = plante.category;
@@ -141,7 +195,12 @@ function remplirForm(plante) {
   form.price.value = plante.price;
   form.image.value = plante.image;
   form.id.value = plante.id;
-  form.scientificName.disabled = true;
+
+  form.name.readOnly = true;
+  form.scientificName.readOnly = true;
+  form.exposition.classList.add("pointer-events-none");
+  form.watering.readOnly = true;
+  form.image.readOnly = true;
 }
 function modifierPlante() {
   let plante = arryData.find((plante) => plante.id == form.id.value);
@@ -153,7 +212,13 @@ function modifierPlante() {
   plante.quantity = Number(form.quantity.value);
   plante.price = Number(form.price.value);
   plante.image = form.image.value;
+  localStorage.setItem("plants", JSON.stringify(arryData));
   affichageData(arryData);
+  numbreQuantity(arryData);
+  referenceStock(arryData);
+  numbreStock(arryData);
+  form.reset();
+  modal.close();
 }
 
 function referenceStock(data) {
@@ -180,9 +245,14 @@ let form = document.forms["form-ajouter"];
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  console.log(form.id.value);
 
   if (!form.id.value) {
+    form.scientificName.readOnly = false;
+    form.name.readOnly = false;
+    form.exposition.classList.remove("pointer-events-none");
+    form.watering.readOnly = false;
+    form.image.readOnly = false;
+
     let plante = {
       id: Date.now(),
       name: form.name.value,
@@ -192,26 +262,27 @@ form.addEventListener("submit", (event) => {
       watering: form.watering.value,
       quantity: Number(form.quantity.value),
       price: Number(form.price.value),
-      image: form.image.value,
+      image: form.image.value
     };
-
     ajouterPlanter(plante);
   } else {
     modifierPlante();
     form.id.value = "";
-    form.reset();
+    // form.reset();
   }
 });
 
 function ajouterPlanter(plante) {
   if (validation(plante)) {
     errorMessage.classList.toggle("hidden");
-    arryData.push(plante);
+    arryData.unshift(plante);
+    localStorage.setItem("plants", JSON.stringify(arryData));
     referenceStock(arryData);
     numbreQuantity(arryData);
     numbreStock(arryData);
     affichageData(arryData);
     console.log(arryData);
+
     form.reset();
   } else {
     errorMessage.classList.remove("hidden");
@@ -220,15 +291,14 @@ function ajouterPlanter(plante) {
 
 function validation(plante) {
   try {
-   
-    validateNom(["Nom",plante.name]);
-    validateNom(["Nom scientifique",plante.scientificName]);
-    
+    validateNom(["Nom", plante.name]);
+    validateNom(["Nom scientifique", plante.scientificName]);
+
     validateCategorie(plante.categorie);
     validateExposition(plante.exposition);
     validateQuantite(plante.quantity);
     validatePrix(plante.price);
-    validateWatering(plante.watering)
+    validateWatering(plante.watering);
     validateImage(plante.image);
     return true;
   } catch (error) {
@@ -256,7 +326,6 @@ function validateExposition(exposition) {
 }
 
 function validateQuantite(quantite) {
- 
   let result = /^[1-9]\d{0,5}$/.test(quantite);
 
   if (!result) throw new Error("Quantité invalide !");
@@ -289,7 +358,7 @@ function rechercheParNom() {
           .includes(inputRecherche.value.toUpperCase()) ||
         plante.scientificName
           .toUpperCase()
-          .includes(inputRecherche.value.toUpperCase()),
+          .includes(inputRecherche.value.toUpperCase())
     );
     affichageData(resultRecherche);
     filterParCategorie(resultRecherche);
@@ -300,7 +369,7 @@ function filterParCategorie(data) {
   let selectCategory = document.getElementById("selectCategory");
   selectCategory.addEventListener("change", () => {
     let resultSelect = data.filter((plante) =>
-      plante.category.includes(selectCategory.value),
+      plante.category.includes(selectCategory.value)
     );
     affichageData(resultSelect);
     tri(resultSelect);
@@ -318,19 +387,15 @@ function tri(data) {
 function triPar(selectValue, data) {
   if (selectValue.includes("name")) {
     if (selectValue == "name-A") {
-      console.log("aa");
       return data.toSorted((a, b) => a.name.localeCompare(b.name));
     } else {
-      console.log("zz");
       return data.toSorted((a, b) => b.name.localeCompare(a.name));
     }
   }
   if (selectValue.includes("inventaire")) {
     if (selectValue == "inventaire-Prix") {
-      console.log("price");
       return data.toSorted((a, b) => a.price - b.price);
     } else {
-      console.log("qauntity");
       return data.toSorted((a, b) => a.quantity - b.quantity);
     }
   } else {

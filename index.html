@@ -15,9 +15,16 @@
     />
   </head>
   <body class="flex font-['Manrope']">
-    <aside
+    <div class="md:hidden p-4">
+      <button id="menuBtn" class=" text-2xl ">
+       <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    
+    <aside id="sidebar"
       class="border-r-2 border-gray-100 flex flex-col w-xs min-h-screen px-5 py-5 px-10 py-2 gap-5 hidden md:flex"
     >
+    
       <div class="flex items-center gap-1">
         <i class="fa-solid fa-leaf text-[#80AD5D] text-2xl"></i>
         <div class="flex items-baseline">
@@ -64,10 +71,11 @@
           <p class="text-xs text-[#718078]">Gérez le stock de la pépinière</p>
         </div>
 
-        <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
+        <button id="btnOpenModal" class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
           <span class="text-l">+Ajouter une plante</span>
         </button>
       </header>
+      <dialog id="modal" class=" p-1 w-[90%] max-w-2xl m-auto backdrop:bg-black/50">
       <div class="border-2 bg-[#ffffff] m-10 rounded-3xl">
         <div class="flex flex-col px-7 pt-4">
           <h3 class="text-[#183B30] text-xl">INVENTAIRE</h3>
@@ -119,7 +127,7 @@
           </div>
           <div class="flex justify-between w-full gap-4">
             <div class="flex flex-col w-1/2">
-              <label class="text-[#637169]" for="">Quantité</label>
+              <label class="text-[#637169]" for="quantity" min="0">Quantité</label>
               <input
                 name="quantity"
                 class="border border-[#637169] text-[#183B30]"
@@ -127,11 +135,11 @@
               />
             </div>
             <div class="flex flex-col w-1/2">
-              <label class="text-[#637169]" for="">Prix unitaire (DH)</label>
+              <label class="text-[#637169]" for="price" min="0.01" >Prix unitaire (DH)</label>
               <input
                 name="price"
                 class="border text-[#183B30]"
-                type="text"
+                type="number"
                 placeholder="0"
               />
             </div>
@@ -157,17 +165,19 @@
            <input type="hidden" name="id">
           </div>
           <div class="flex justify-between">
-            <button
+            <button 
+            id="btnSubmit"
               class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2"
               type="submit"
             >
               Ajouter à l'inventaire
             </button>
             
-            <button class="text-[#637169]">Annuler</button>
+            <button id="btnAnnuler" type="button" class="text-[#637169]"  >Annuler</button>
           </div>
         </form>
       </div>
+      </dialog>
 
       <main>
         <section class="grid grid-cols-1 gap-4 md:grid-cols-3 p-2">
@@ -209,7 +219,66 @@
             </div>
           </article>
         </section>
+        <section
+          class="text-[#FFFFFF] bg-[#18352B] rounded-lg p-4 m-4 gap-3 flex flex-col"
+        >
+          <div
+            class="flex items-center gap-1 text-[#9FC6AD] text-xs font-medium"
+          >
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <p>EN DIRECT</p>
+          </div>
+          <h3>Météo de la ferme</h3>
+          <form action=""  id="form-meteo">
+            <input class="border" type="text"  name="input"/>
+            <button class="border bg-[#80AD5D]" type="submit">Recherche</button>
+          </form>
+
+          <div class="flex justify-between items-center">
+            <div>
+              <p  id="p-city" class="text-[#9FC6AD] text-sm">Marrakech</p>
+              <p id="p-temperateur" class="text-6xl font-bold">22°</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <i class="fa-solid fa-sun text-[#F3D888] text-4xl"></i>
+              <p>Ensoleillé</p>
+            </div>
+          </div>
+          <div class="flex w-full gap-5">
+            <div
+              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
+            >
+              <i class="fa-solid fa-wind text-[#9FC6AD]"></i>
+              <div>
+                <p class="text-[#9FC6AD]">Vent</p>
+                <p id="p-vent">4 km/h</p>
+              </div>
+            </div>
+            <div
+              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
+            >
+              <i class="fa-solid fa-cloud-rain text-[#9FC6AD]"></i>
+              <div class=" ">
+                <p class="text-[#9FC6AD]">Précipitations</p>
+                <p id="p-precipitation">0 mm</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl border flex items-center gap-3 p-4">
+            <i class="fa-solid fa-leaf text-[#3E805B] text-2xl"></i>
+            <div>
+              <p>Conseil d’entretien</p>
+              <p id="p-conseil" class="text-[#9FC6AD]">
+                Conditions idéales : arrosez tôt le matin.
+              </p>
+            </div>
+          </div>
+        </section>
         <section class="p-4">
+          <section>
+
+          </section>
           <h2 class="text-[#183B30] font-bold text-xl pb-4">
             Inventaire des plantes
           </h2>
@@ -243,91 +312,31 @@
               <option value="inventaire-Stock">Stock croissant</option>
             </select>
           </div>
+          
         </section>
 
-        <section
-          class="text-[#FFFFFF] bg-[#18352B] rounded-lg p-4 m-4 gap-3 flex flex-col"
-        >
-          <div
-            class="flex items-center gap-1 text-[#9FC6AD] text-xs font-medium"
-          >
-            <i class="fa-solid fa-tower-broadcast"></i>
-            <p>EN DIRECT</p>
-          </div>
-          <h3>Météo de la ferme</h3>
-          <form action="">
-            <input class="border" type="text"  id="meteo" />
-            <button class="border bg-[#80AD5D]">§§§</button>
-          </form>
-
-          <div class="flex justify-between items-center">
-            <div>
-              <p class="text-[#9FC6AD] text-sm">Marrakech</p>
-              <p class="text-6xl font-bold">22°</p>
-            </div>
-
-            <div class="flex flex-col items-center gap-2">
-              <i class="fa-solid fa-sun text-[#F3D888] text-4xl"></i>
-              <p>Ensoleillé</p>
-            </div>
-          </div>
-          <div class="flex w-full gap-5">
-            <div
-              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
-            >
-              <i class="fa-solid fa-wind text-[#9FC6AD]"></i>
-              <div>
-                <p class="text-[#9FC6AD]">Vent</p>
-                <p>4 km/h</p>
-              </div>
-            </div>
-            <div
-              class="border rounded-tr-4xl rounded-bl-4xl w1/2 flex items-center gap-4 p-4"
-            >
-              <i class="fa-solid fa-cloud-rain text-[#9FC6AD]"></i>
-              <div class=" ">
-                <p class="text-[#9FC6AD]">Précipitations</p>
-                <p>0 mm</p>
-              </div>
-            </div>
-          </div>
-          <div class="rounded-xl border flex items-center gap-3 p-4">
-            <i class="fa-solid fa-leaf text-[#3E805B] text-2xl"></i>
-            <div>
-              <p>Conseil d’entretien</p>
-              <p class="text-[#9FC6AD]">
-                Conditions idéales : arrosez tôt le matin.
-              </p>
-            </div>
-          </div>
-        </section>
+        
         <section
           id="containerPlant"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
-          <!-- <article class="bg-white border border-stone-200 rounded-xl p-5">
-          <div class="h-40 bg-green-100 rounded-lg overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-              alt="Monstera" class="w-full h-full object-cover">
-          </div>
-          <h3 class="font-bold text-lg mt-4">Monstera</h3>
-          <p class="text-sm text-stone-500 italic">Monstera deliciosa</p>
-          <div class="mt-4 space-y-2 text-sm">
-            <p>Catégorie : <strong>Plante d'intérieur</strong></p>
-            <p>Prix : <strong>185 DH</strong></p>
-            <p>Stock : <strong>42 unités</strong></p>
-          </div>
-          <div class="flex gap-6 mt-4">
-            <button type="button" class="bg-red-800 p-1 text-red-200 rounded-xl">supprimer <i
-                class="fa-solid fa-trash"></i></button>
-            <button type="button" class="bg-green-800 p-1 text-green-200 rounded-xl">Modfier <i
-                class="fa-regular fa-pen-to-square"></i></button>
-          </div>
-        </article> -->
         </section>
       </main>
     </div>
-    <script src="script.js" type="module"></script>
-    <script src="meteo.js" type="module"></script>
+    <!-- <script src="script.js" type="module"></script> -->
+    <script src="assets/js/meteo.js" type="module"></script>
+     
+    <script src="assets/js/crud.js"></script>
+    <script src="assets/js/statistique.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/randring.js"></script>
+     <script src="assets/js/event.js"></script>
+     <script src="assets/js/recherche.js"></script>
+     <script src="assets/js/api.js"></script>
+     
+     <script src="assets/js/validation.js"></script>
+
+    <!-- <script src="assets/js/script.js"></script> -->
+
   </body>
 </html>
