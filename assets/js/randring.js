@@ -1,8 +1,6 @@
 function affichageData(listeDesPlantes) {
   let cards = document.getElementById("containerPlant");
-
   cards.replaceChildren();
-
   listeDesPlantes.forEach((element) => {
     let article = generateCard(element);
     cards.appendChild(article);
