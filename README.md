@@ -59,8 +59,6 @@ FloraDesk/
         ├── utils.js        # préremplissage du formulaire
         └── validation.js   # validation par Regex
 ```
-
-
 ## 🚀 Instructions de lancement
 
 ```bash
