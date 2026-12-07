@@ -15,9 +15,16 @@
     />
   </head>
   <body class="flex font-['Manrope']">
-    <aside
+    <div class="md:hidden p-4">
+      <button id="menuBtn" class=" text-2xl ">
+       <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    
+    <aside id="sidebar"
       class="border-r-2 border-gray-100 flex flex-col w-xs min-h-screen px-5 py-5 px-10 py-2 gap-5 hidden md:flex"
     >
+    
       <div class="flex items-center gap-1">
         <i class="fa-solid fa-leaf text-[#80AD5D] text-2xl"></i>
         <div class="flex items-baseline">
@@ -64,10 +71,11 @@
           <p class="text-xs text-[#718078]">Gérez le stock de la pépinière</p>
         </div>
 
-        <button class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
+        <button onclick="modal.showModal()" class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
           <span class="text-l">+Ajouter une plante</span>
         </button>
       </header>
+      <dialog id="modal" class=" p-1 w-[90%] max-w-2xl m-auto backdrop:bg-black/50">
       <div class="border-2 bg-[#ffffff] m-10 rounded-3xl">
         <div class="flex flex-col px-7 pt-4">
           <h3 class="text-[#183B30] text-xl">INVENTAIRE</h3>
@@ -131,7 +139,7 @@
               <input
                 name="price"
                 class="border text-[#183B30]"
-                type="text"
+                type="number"
                 placeholder="0"
               />
             </div>
@@ -164,10 +172,11 @@
               Ajouter à l'inventaire
             </button>
             
-            <button type="button" class="text-[#637169]">Annuler</button>
+            <button type="button" class="text-[#637169]"  onclick="modal.close()">Annuler</button>
           </div>
         </form>
       </div>
+      </dialog>
 
       <main>
         <section class="grid grid-cols-1 gap-4 md:grid-cols-3 p-2">
@@ -209,42 +218,6 @@
             </div>
           </article>
         </section>
-        <section class="p-4">
-          <h2 class="text-[#183B30] font-bold text-xl pb-4">
-            Inventaire des plantes
-          </h2>
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <input
-            id="rechercheName"
-              type="text"
-              placeholder="Rechercher une plante..."
-              class="col-span-2 md:col-span-1 bg-white text-[#183B30] border border-gray-300 rounded-md hover:border-[#1D6B4F]"
-            />
-            <select
-              name=""
-              id="selectCategory"
-              class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
-            >
-              <option value="">Toutes</option>
-              <option value="Plante d'intérieur">Intérieur</option>
-              <option value="Aromatique">Aromatique</option>
-              <option value="Arbre fruitier"">Arbre fruitier</option>
-              <option value="Succulente">Succulent</option>
-            </select>
-            <select
-              name=""
-              id="tri"
-              class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
-            >
-              <option value="">Toutes</option>
-              <option value="name-A">Nom A-Z</option>
-              <option value="name-Z">Nom Z-A</option>
-              <option value="inventaire-Prix"">Prix croissant</option>
-              <option value="inventaire-Stock">Stock croissant</option>
-            </select>
-          </div>
-        </section>
-
         <section
           class="text-[#FFFFFF] bg-[#18352B] rounded-lg p-4 m-4 gap-3 flex flex-col"
         >
@@ -301,6 +274,47 @@
             </div>
           </div>
         </section>
+        <section class="p-4">
+          <section>
+
+          </section>
+          <h2 class="text-[#183B30] font-bold text-xl pb-4">
+            Inventaire des plantes
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <input
+            id="rechercheName"
+              type="text"
+              placeholder="Rechercher une plante..."
+              class="col-span-2 md:col-span-1 bg-white text-[#183B30] border border-gray-300 rounded-md hover:border-[#1D6B4F]"
+            />
+            <select
+              name=""
+              id="selectCategory"
+              class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
+            >
+              <option value="">Toutes</option>
+              <option value="Plante d'intérieur">Intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier"">Arbre fruitier</option>
+              <option value="Succulente">Succulent</option>
+            </select>
+            <select
+              name=""
+              id="tri"
+              class="bg-white border border-gray-300 rounded-md text-[#183B30] hover:border-[#1D6B4F] hover:bg-[#E1EFE5]"
+            >
+              <option value="">Toutes</option>
+              <option value="name-A">Nom A-Z</option>
+              <option value="name-Z">Nom Z-A</option>
+              <option value="inventaire-Prix"">Prix croissant</option>
+              <option value="inventaire-Stock">Stock croissant</option>
+            </select>
+          </div>
+          
+        </section>
+
+        
         <section
           id="containerPlant"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
@@ -315,7 +329,7 @@
     <script src="assets/js/statistique.js"></script>
     <script src="assets/js/utils.js"></script>
     <script src="assets/js/randring.js"></script>
-        <script src="assets/js/event.js"></script> -->
+     <script src="assets/js/event.js"></script> -->
 
     <script src="assets/js/script.js"></script>
 

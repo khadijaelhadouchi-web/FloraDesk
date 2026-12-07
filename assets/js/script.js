@@ -1,9 +1,16 @@
 let errorMessage = document.querySelector("#errorMessage");
 let arryData = JSON.parse(localStorage.getItem("plants")) || [];
 
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("hidden");
+});
+
 function getData() {
   if (arryData.length == 0) {
-    fetch("../data/plants.json")
+    fetch("assets/data/plants.json")
       .then((reponse) => reponse.json())
       .then((data) => {
         arryData = data.plants;
@@ -137,6 +144,7 @@ function generateCard(element) {
       "shadow-lg shadow-[#578069] border border-[#1D6B4F] py-2 px-4 rounded-3xl"
     ),
     "Modfier"
+
   );
 
   btnModfier.addEventListener("click", () => {
@@ -172,7 +180,13 @@ function remplirForm(plante) {
   form.price.value = plante.price;
   form.image.value = plante.image;
   form.id.value = plante.id;
-  form.scientificName.disabled = true;
+  // form.scientificName.disabled = true;
+  form.scientificName.readOnly = true;
+  form.name.readOnly = true;
+  form.exposition.classList.toggle("pointer-events-none")
+  form.watering.readOnly = true;
+  form.image.readOnly = true;
+  form.scientificName.readOnly = true;
 }
 function modifierPlante() {
   let plante = arryData.find((plante) => plante.id == form.id.value);
@@ -186,6 +200,9 @@ function modifierPlante() {
   plante.image = form.image.value;
   localStorage.setItem("plants", JSON.stringify(arryData));
   affichageData(arryData);
+  numbreQuantity(arryData)
+  referenceStock(arryData)
+  numbreStock(arryData)
 }
 
 function referenceStock(data) {
@@ -305,6 +322,7 @@ function validateWatering(watering) {
   }
 }
 
+
 function validateImage(image) {
   let result = /^(https?:\/\/[^\s/$.?#].[^\s]*)?$/.test(image);
 
@@ -349,19 +367,19 @@ function tri(data) {
 function triPar(selectValue, data) {
   if (selectValue.includes("name")) {
     if (selectValue == "name-A") {
-      console.log("aa");
+    
       return data.toSorted((a, b) => a.name.localeCompare(b.name));
     } else {
-      console.log("zz");
+      
       return data.toSorted((a, b) => b.name.localeCompare(a.name));
     }
   }
   if (selectValue.includes("inventaire")) {
     if (selectValue == "inventaire-Prix") {
-      console.log("price");
+      
       return data.toSorted((a, b) => a.price - b.price);
     } else {
-      console.log("qauntity");
+      
       return data.toSorted((a, b) => a.quantity - b.quantity);
     }
   } else {
