@@ -2,7 +2,7 @@ function validation(plante) {
   try {
     validateNom(["Nom", plante.name]);
     validateNom(["Nom scientifique", plante.scientificName]);
-    validateCategorie(plante.categorie);
+    validateCategorie(plante.category);
     validateExposition(plante.exposition);
     validateQuantite(plante.quantity);
     validatePrix(plante.price);
