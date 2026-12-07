@@ -59,17 +59,6 @@ FloraDesk/
         ├── utils.js        # préremplissage du formulaire
         └── validation.js   # validation par Regex
 ```
-
-## 📸 Captures d'écran
-
-| Desktop (1440 px) | Tablette (768 px) | Mobile (375 px) |
-|---|---|---|
-| ![Desktop](screenshots/desktop.png) | ![Tablette](screenshots/tablette.png) | ![Mobile](screenshots/mobile.png) |
-
-| Stock critique | Météo | Formulaire validé |
-|---|---|---|
-| ![Stock critique](screenshots/stock-critique.png) | ![Météo](screenshots/meteo.png) | ![Formulaire](screenshots/formulaire.png) |
-
 ## 🚀 Instructions de lancement
 
 ```bash
