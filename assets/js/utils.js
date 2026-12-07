@@ -5,7 +5,7 @@ function remplirForm(plante) {
   form.scientificName.value = plante.scientificName;
   form.category.value = plante.category;
   form.exposition.value = plante.exposition;
-  form.watering.valu = plante.watering;
+  form.watering.value = plante.watering;
   form.quantity.value = plante.quantity;
   form.price.value = plante.price;
   form.image.value = plante.image;
