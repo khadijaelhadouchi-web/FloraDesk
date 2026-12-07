@@ -4,8 +4,22 @@ let arryData = JSON.parse(localStorage.getItem("plants")) || [];
 const menuBtn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
 
+const btnSubmit = document.getElementById("btnSubmit");
+const btnAnnuler = document.getElementById("btnAnnuler");
+const modal = document.getElementById("modal");
+const btnOpenModal = document.getElementById("btnOpenModal");
+
 menuBtn.addEventListener("click", () => {
   sidebar.classList.toggle("hidden");
+});
+
+btnOpenModal.addEventListener("click", () => {
+  modal.showModal();
+  btnSubmit.textContent = " Ajouter à l'inventaire";
+});
+btnAnnuler.addEventListener("click", () => {
+  form.reset();
+  modal.close();
 });
 
 function getData() {
@@ -144,7 +158,6 @@ function generateCard(element) {
       "shadow-lg shadow-[#578069] border border-[#1D6B4F] py-2 px-4 rounded-3xl"
     ),
     "Modfier"
-
   );
 
   btnModfier.addEventListener("click", () => {
@@ -171,6 +184,8 @@ function supprimerPlante(id) {
   }
 }
 function remplirForm(plante) {
+  modal.showModal();
+  btnSubmit.textContent = "Modifier";
   form.name.value = plante.name;
   form.scientificName.value = plante.scientificName;
   form.category.value = plante.category;
@@ -180,13 +195,12 @@ function remplirForm(plante) {
   form.price.value = plante.price;
   form.image.value = plante.image;
   form.id.value = plante.id;
-  // form.scientificName.disabled = true;
-  form.scientificName.readOnly = true;
+
   form.name.readOnly = true;
-  form.exposition.classList.toggle("pointer-events-none")
+  form.scientificName.readOnly = true;
+  form.exposition.classList.add("pointer-events-none");
   form.watering.readOnly = true;
   form.image.readOnly = true;
-  form.scientificName.readOnly = true;
 }
 function modifierPlante() {
   let plante = arryData.find((plante) => plante.id == form.id.value);
@@ -200,9 +214,11 @@ function modifierPlante() {
   plante.image = form.image.value;
   localStorage.setItem("plants", JSON.stringify(arryData));
   affichageData(arryData);
-  numbreQuantity(arryData)
-  referenceStock(arryData)
-  numbreStock(arryData)
+  numbreQuantity(arryData);
+  referenceStock(arryData);
+  numbreStock(arryData);
+  form.reset();
+  modal.close();
 }
 
 function referenceStock(data) {
@@ -231,6 +247,12 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   if (!form.id.value) {
+    form.scientificName.readOnly = false;
+    form.name.readOnly = false;
+    form.exposition.classList.remove("pointer-events-none");
+    form.watering.readOnly = false;
+    form.image.readOnly = false;
+
     let plante = {
       id: Date.now(),
       name: form.name.value,
@@ -242,19 +264,18 @@ form.addEventListener("submit", (event) => {
       price: Number(form.price.value),
       image: form.image.value
     };
-
     ajouterPlanter(plante);
   } else {
     modifierPlante();
     form.id.value = "";
-    form.reset();
+    // form.reset();
   }
 });
 
 function ajouterPlanter(plante) {
   if (validation(plante)) {
     errorMessage.classList.toggle("hidden");
-    arryData.push(plante);
+    arryData.unshift(plante);
     localStorage.setItem("plants", JSON.stringify(arryData));
     referenceStock(arryData);
     numbreQuantity(arryData);
@@ -322,7 +343,6 @@ function validateWatering(watering) {
   }
 }
 
-
 function validateImage(image) {
   let result = /^(https?:\/\/[^\s/$.?#].[^\s]*)?$/.test(image);
 
@@ -367,19 +387,15 @@ function tri(data) {
 function triPar(selectValue, data) {
   if (selectValue.includes("name")) {
     if (selectValue == "name-A") {
-    
       return data.toSorted((a, b) => a.name.localeCompare(b.name));
     } else {
-      
       return data.toSorted((a, b) => b.name.localeCompare(a.name));
     }
   }
   if (selectValue.includes("inventaire")) {
     if (selectValue == "inventaire-Prix") {
-      
       return data.toSorted((a, b) => a.price - b.price);
     } else {
-      
       return data.toSorted((a, b) => a.quantity - b.quantity);
     }
   } else {

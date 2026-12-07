@@ -65,3 +65,4 @@ function getConseil(temperature,precipitation,windSpeed){
 
   }
 }
+

@@ -1,7 +1,7 @@
 function ajouterPlanter(plante) {
   if (validation(plante)) {
     errorMessage.classList.toggle("hidden");
-    arryData.push(plante);
+    arryData.unshift(plante);
     localStorage.setItem("plants", JSON.stringify(arryData));
     referenceStock(arryData);
     numbreQuantity(arryData);
@@ -27,6 +27,11 @@ function modifierPlante() {
   plante.image = form.image.value;
   localStorage.setItem("plants", JSON.stringify(arryData));
   affichageData(arryData);
+  numbreQuantity(arryData);
+  referenceStock(arryData);
+  numbreStock(arryData);
+  form.reset();
+  modal.close();
 }
 
 function supprimerPlante(id) {

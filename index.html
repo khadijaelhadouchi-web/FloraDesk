@@ -71,7 +71,7 @@
           <p class="text-xs text-[#718078]">Gérez le stock de la pépinière</p>
         </div>
 
-        <button onclick="modal.showModal()" class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
+        <button id="btnOpenModal" class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2">
           <span class="text-l">+Ajouter une plante</span>
         </button>
       </header>
@@ -127,7 +127,7 @@
           </div>
           <div class="flex justify-between w-full gap-4">
             <div class="flex flex-col w-1/2">
-              <label class="text-[#637169]" for="">Quantité</label>
+              <label class="text-[#637169]" for="quantity" min="0">Quantité</label>
               <input
                 name="quantity"
                 class="border border-[#637169] text-[#183B30]"
@@ -135,7 +135,7 @@
               />
             </div>
             <div class="flex flex-col w-1/2">
-              <label class="text-[#637169]" for="">Prix unitaire (DH)</label>
+              <label class="text-[#637169]" for="price" min="0.01" >Prix unitaire (DH)</label>
               <input
                 name="price"
                 class="border text-[#183B30]"
@@ -165,14 +165,15 @@
            <input type="hidden" name="id">
           </div>
           <div class="flex justify-between">
-            <button
+            <button 
+            id="btnSubmit"
               class="bg-[#1D6B4F] rounded-sm text-[#F6F8F4] p-2"
               type="submit"
             >
               Ajouter à l'inventaire
             </button>
             
-            <button type="button" class="text-[#637169]"  onclick="modal.close()">Annuler</button>
+            <button id="btnAnnuler" type="button" class="text-[#637169]"  >Annuler</button>
           </div>
         </form>
       </div>
@@ -325,13 +326,17 @@
     <!-- <script src="script.js" type="module"></script> -->
     <script src="assets/js/meteo.js" type="module"></script>
      
-    <!-- <script src="assets/js/crud.js"></script>
+    <script src="assets/js/crud.js"></script>
     <script src="assets/js/statistique.js"></script>
     <script src="assets/js/utils.js"></script>
     <script src="assets/js/randring.js"></script>
-     <script src="assets/js/event.js"></script> -->
+     <script src="assets/js/event.js"></script>
+     <script src="assets/js/recherche.js"></script>
+     <script src="assets/js/api.js"></script>
+     
+     <script src="assets/js/validation.js"></script>
 
-    <script src="assets/js/script.js"></script>
+    <!-- <script src="assets/js/script.js"></script> -->
 
   </body>
 </html>
