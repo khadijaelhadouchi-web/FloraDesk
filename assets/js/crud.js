@@ -7,7 +7,7 @@ function ajouterPlanter(plante) {
     numbreQuantity(arryData);
     numbreStock(arryData);
     affichageData(arryData);
-    console.log(arryData);
+   
 
     form.reset();
   } else {
@@ -35,7 +35,7 @@ function modifierPlante() {
 }
 
 function supprimerPlante(id) {
-  if (confirm("tu est sure suupremier")) {
+  if (confirm("Êtes-vous sûr de vouloir supprimer cette plante ?")) {
     arryData = arryData.filter((element) => id !== element.id);
     localStorage.setItem("plants", JSON.stringify(arryData));
     referenceStock(arryData);

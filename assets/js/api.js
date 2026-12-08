@@ -19,6 +19,7 @@ function main(arryData) {
   referenceStock(arryData);
   numbreQuantity(arryData);
   numbreStock(arryData);
+  rechercheParNom();
   filterParCategorie(arryData)
   tri(arryData)
 }

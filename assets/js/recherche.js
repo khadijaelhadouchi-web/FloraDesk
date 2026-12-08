@@ -34,7 +34,7 @@ function tri(data) {
     let resultTri = triPar(selectTri.value, data);
     affichageData(resultTri);
     filterParCategorie(resultTri);
-    rechercheParNom(resultTri);
+   
   });
 }
 function triPar(selectValue, data) {
