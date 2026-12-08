@@ -62,7 +62,7 @@ FloraDesk/
 ## 🚀 Instructions de lancement
 
 ```bash
-git clone https://github.com/<votre-compte>/floradesk.git
+git clone https://github.com/khadijaelhadouchi-web/FloraDesk.git
 cd floradesk
 ```
 
