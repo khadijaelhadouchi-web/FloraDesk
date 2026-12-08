@@ -1,7 +1,7 @@
-function affichageData(listeDesPlantes) {
+function affichageData(arryData) {
   let cards = document.getElementById("containerPlant");
   cards.replaceChildren();
-  listeDesPlantes.forEach((element) => {
+  arryData.forEach((element) => {
     let article = generateCard(element);
     cards.appendChild(article);
   });
